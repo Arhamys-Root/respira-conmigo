@@ -40,7 +40,7 @@ export const pages = [
     blocks: [
       [
         "Valoración y acompañamiento",
-        "Según el caso, valoramos el patrón, la frecuencia y el esfuerzo respiratorio, la auscultación, la saturación, la tos y la fuerza respiratoria. Podemos trabajar higiene nasal, aerosolterapia o ejercicio en niños mayores cuando proceda. Enseñamos a las familias pautas de cuidado y cuándo consultar.",
+        "Según el caso, valoramos el patrón, la frecuencia y el esfuerzo respiratorio, la auscultación, la saturación y la tos. También podemos valorar la fuerza respiratoria con PIM y PEM cuando proceda. Adaptamos las técnicas a la edad y enseñamos a las familias medidas de cuidado respiratorio y cuándo consultar. Según la valoración, pueden utilizarse higiene nasal, dispositivos, aerosolterapia o ejercicio en niños mayores.",
       ],
       [
         "Cuándo valorar",
@@ -54,7 +54,7 @@ export const pages = [
     title: "Adultos y readaptación respiratoria",
     heading: "Recupera capacidad para tu día a día",
     intro:
-      "Atendemos a personas con EPOC, asma, bronquiectasias, enfermedad intersticial, patología neuromuscular y secuelas de hospitalización, entre otras situaciones.",
+      "Atendemos a personas con EPOC, asma, bronquiectasias, enfermedad intersticial, patología neuromuscular y secuelas de hospitalización, entre otras situaciones. También valoramos dificultades tras una neumonía o una cirugía, disnea, debilidad respiratoria y desacondicionamiento.",
     blocks: [
       [
         "Tratamiento individual",
@@ -126,7 +126,7 @@ export const pages = [
       ],
       [
         "Cirugías en las que puede valorarse",
-        "El plan puede adaptarse a cirugía torácica, abdominal, cardiaca y procedimientos que afecten al tórax, como una mastectomía.",
+        "El plan puede adaptarse a cirugía torácica, como una lobectomía o una neumonectomía, a cirugía abdominal o cardiaca y a procedimientos que afecten al tórax, como una mastectomía.",
       ],
     ],
     group: "",
@@ -150,7 +150,7 @@ export const pages = [
     title: "Fotobiomodulación",
     heading: "Una herramienta complementaria",
     intro:
-      "La fotobiomodulación de baja intensidad puede formar parte de un plan terapéutico individualizado en casos seleccionados. Su indicación depende de la valoración, la evidencia y las contraindicaciones.",
+      "La fotobiomodulación de baja intensidad puede formar parte de un plan terapéutico individualizado en casos seleccionados. Su indicación depende de la valoración, la evidencia disponible y las contraindicaciones. No sustituye el diagnóstico ni el tratamiento médico.",
     blocks: [
       [
         "Valoración clínica",
