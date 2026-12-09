@@ -1,25 +1,26 @@
 ---
 import { siteHref } from "../data/site-paths";
-import sharp from "sharp";
-import { existsSync } from "node:fs";
-import { resolve } from "node:path";
+import { catalogImageSizes } from "../data/catalog-image-sizes";
 interface Props {
   src?: string;
   alt: string;
   priority?: boolean;
 }
 const { src, alt, priority = false } = Astro.props;
-const path = src?.startsWith("/catalogo-imagenes/")
-  ? resolve("public", src.slice(1))
+const dimensions = src ? await catalogImageSizes(src) : undefined;
+const srcset = src && dimensions?.variants.length
+  ? [...dimensions.variants, { path: src, width: dimensions.width }]
+      .map(({ path, width }) => `${siteHref(path)} ${width}w`).join(", ")
   : undefined;
-const dimensions =
-  path && existsSync(path) ? await sharp(path).metadata() : undefined;
+const gallerySizes = "(min-width: 1280px) 600px, (min-width: 608px) calc(50vw - 3rem), calc(100vw - 2rem)";
 ---
 
 <figure class="product-image">
   {src && (
     <img
       src={siteHref(src)}
+      srcset={srcset}
+      sizes={srcset ? (priority ? gallerySizes : `auto, ${gallerySizes}`) : undefined}
       alt={alt}
       width={dimensions?.width}
       height={dimensions?.height}

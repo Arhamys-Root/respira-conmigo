@@ -18,7 +18,7 @@ import { advice } from "../../../data/site-config";
   />
   <section class="section wrap" aria-label="Productos">
     <p><a class="breadcrumb" href={siteHref("/medicaer/alquiler-autocpap/")}>Consultar alquiler AutoCPAP ↗</a></p>
-    <div class="filters" id="filtros" hidden>
+    <div class="filters" id="filtros" inert>
       <label>
         Buscar por nombre o referencia
         <input id="buscar" type="search" />
@@ -71,6 +71,16 @@ import { advice } from "../../../data/site-config";
     </p>
   </section>
 </BaseLayout>
+<style>
+  #filtros[inert] {
+    visibility: hidden;
+  }
+  @media (scripting: none) {
+    #filtros[inert] {
+      display: none;
+    }
+  }
+</style>
 <script>
   const search = document.querySelector<HTMLInputElement>("#buscar");
   const category = document.querySelector<HTMLSelectElement>("#categoria");
@@ -105,7 +115,7 @@ import { advice } from "../../../data/site-config";
       category.value = selected ?? "";
     search.addEventListener("input", filter);
     category.addEventListener("change", filter);
-    filters.hidden = false;
+    filters.inert = false;
     filter();
   }
 </script>
