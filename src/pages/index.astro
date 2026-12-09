@@ -4,6 +4,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import LinkList from "../components/LinkList.astro";
 import ProductImage from "../components/ProductImage.astro";
 import { products } from "../data/catalog";
+import { ArrowUpRight } from "@lucide/astro";
 const featured = ["6223", "5177", "1380"].flatMap((id) =>
   products.filter((product) => product.id === id),
 );
@@ -32,6 +33,7 @@ const schema = {
   parentOrganization: {
     "@type": "Organization",
     name: "MedicAer Canarias",
+    legalName: "MedicAer Canarias SLU",
     url: origin + "/medicaer/",
   },
   address: {
@@ -56,44 +58,42 @@ const schema = {
       ))}
     </div>
     <div class="wrap">
-      <p class="kicker">Cuidado respiratorio en Tenerife</p>
       <h1>
         Respirar bien
         <br /> lo cambia todo.
       </h1>
-      <p class="lead">
-        Fisioterapia respiratoria en Tenerife y asesoramiento sobre sueño, CPAP
-        y dispositivos con MedicAer Canarias.
-      </p>
       <div class="entry-grid">
         <article class="entry">
-          <p class="kicker">Fisioterapia respiratoria</p>
           <h2>Clínica Respira Conmigo</h2>
           <p>
             Fisioterapia respiratoria para bebés, niños y adultos. Más de 20 años de experiencia profesional.
           </p>
           <a class="button" href={siteHref(appointment)}>
-            Pedir cita <span aria-hidden="true">↗</span>
+            Pedir cita <ArrowUpRight size={16} aria-hidden="true" />
           </a>
         </article>
         <article class="entry">
-          <p class="kicker">Sueño y dispositivos</p>
           <h2>MedicAer Canarias</h2>
           <p>
             Asesoramiento sobre CPAP, mascarillas, recambios y dispositivos
             respiratorios.
           </p>
           <a class="button" href={siteHref("/medicaer/")}>
-            Conocer MedicAer <span aria-hidden="true">↗</span>
+            Conocer MedicAer <ArrowUpRight size={16} aria-hidden="true" />
           </a>
         </article>
       </div>
+      <p class="lead">
+        En Tenerife, dos áreas especializadas para acompañarte en el cuidado
+        de tu respiración. En Clínica Respira Conmigo valoramos, tratamos y
+        entrenamos de forma individualizada. En MedicAer Canarias te orientamos
+        en terapia del sueño y dispositivos respiratorios.
+      </p>
     </div>
   </section>
   <section class="section">
     <div class="wrap split">
       <div>
-        <p class="kicker">Cómo trabajamos</p>
         <h2>Respirar es mucho más que mover aire.</h2>
         <p class="kicker">Valoramos · Tratamos · Entrenamos · Reevaluamos</p>
         <p class="lead">
@@ -122,7 +122,6 @@ const schema = {
         </a>
       </div>
       <div>
-        <p class="kicker">Dirección clínica</p>
         <h2>Isabel Zaldúa Ponce</h2>
         <p>
           Enfermera, fisioterapeuta respiratoria y directora de la clínica. Más
@@ -163,7 +162,6 @@ const schema = {
   <section class="section tinted">
     <div class="wrap split">
       <div>
-        <p class="kicker">MedicAer Canarias</p>
         <h2>Sueño, CPAP y soluciones respiratorias</h2>
         <p>
           Consulta equipos y accesorios o solicita orientación sobre
@@ -196,8 +194,10 @@ const schema = {
       )}
       <div>
         <h3>Catálogo MedicAer</h3>
-        <a class="button secondary" href={siteHref(catalogRoot)}>Ver catálogo MedicAer</a>
-        <a class="breadcrumb" href={siteHref(information)}>Solicitar información ↗</a>
+        <div class="actions">
+          <a class="button secondary" href={siteHref(catalogRoot)}>Ver catálogo MedicAer</a>
+          <a class="breadcrumb" href={siteHref(information)}>Solicitar información ↗</a>
+        </div>
       </div>
     </div>
   </section>
@@ -249,8 +249,8 @@ const schema = {
           <a class="button" href={siteHref(appointment)}>
             Pedir cita
           </a>
-          <a class="button secondary" href={map}>
-            Cómo llegar
+          <a class="button secondary" href={siteHref("/contacto/")}>
+            Contactar
           </a>
         </div>
       </div>

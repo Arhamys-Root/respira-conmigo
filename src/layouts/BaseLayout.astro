@@ -1,7 +1,7 @@
 ---
 import { siteHref, withoutSiteBase } from "../data/site-paths";
 import "../styles/global.css";
-import { Mail, Phone } from "@lucide/astro";
+import { Mail, Menu, Phone, X } from "@lucide/astro";
 import { appointment, clinic, navigation, origin } from "../data/site-config";
 interface Props {
   title: string;
@@ -136,7 +136,11 @@ const whatsapp = "https://wa.me/" + clinic.tel.replace(/\D/g, "");
           Pedir cita <span aria-hidden="true">↗</span>
         </a>
         <details class="mobile-nav">
-          <summary>Menú</summary>
+          <summary>
+            <Menu class="nav-open-icon" size={18} aria-hidden="true" />
+            <X class="nav-close-icon" size={18} aria-hidden="true" />
+            Menú
+          </summary>
           <nav aria-label="Principal">
             {navigation.map(([label, url]) => (
               <a href={siteHref(url)} aria-current={path === url ? "page" : undefined}>

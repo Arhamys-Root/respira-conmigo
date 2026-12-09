@@ -4,11 +4,12 @@ interface Props {
   title: string;
   lead?: string;
   parent?: string[];
+  compact?: boolean;
 }
-const { title, lead, parent } = Astro.props;
+const { title, lead, parent, compact = false } = Astro.props;
 ---
 
-<header class="page-head">
+<header class:list={["page-head", { "page-head-compact": compact }]}>
   <div class="wrap">
     {parent && (
       <a class="breadcrumb" href={siteHref(parent[1])}>

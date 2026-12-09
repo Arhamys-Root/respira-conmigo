@@ -12,12 +12,12 @@ import { advice } from "../../../data/site-config";
   description="Consulta equipos CPAP, mascarillas, recambios y dispositivos respiratorios. Solicita orientación sobre compatibilidad y disponibilidad."
 >
   <PageHead
+    compact
     title="Catálogo MedicAer"
     lead="Encuentra equipos, accesorios y dispositivos respiratorios. Si tienes dudas sobre cuál puede ser adecuado para ti, podemos orientarte antes de elegir."
     parent={["MedicAer", "/medicaer/"]}
   />
-  <section class="section wrap" aria-label="Productos">
-    <p><a class="breadcrumb" href={siteHref("/medicaer/alquiler-autocpap/")}>Consultar alquiler AutoCPAP ↗</a></p>
+  <section class="section wrap catalog-section" aria-label="Productos">
     <div class="filters" id="filtros" inert>
       <label>
         Buscar por nombre o referencia
@@ -33,12 +33,14 @@ import { advice } from "../../../data/site-config";
         </select>
       </label>
     </div>
-    <p id="resultados" role="status">
-      {products.length} productos
-    </p>
-    <p id="sin-resultados" hidden>
-      Prueba a cambiar la búsqueda o a seleccionar todas las categorías.
-    </p>
+    <div class="catalog-summary">
+      <p id="resultados" role="status">{products.length} productos</p>
+      <a href={siteHref("/medicaer/alquiler-autocpap/")}>Consultar alquiler AutoCPAP</a>
+    </div>
+    <div id="sin-resultados" class="catalog-empty" hidden>
+      <p>Prueba a cambiar la búsqueda o a seleccionar todas las categorías.</p>
+      <button id="restablecer-filtros" class="button" type="button">Restablecer filtros</button>
+    </div>
     <div class="catalog-grid">
       {products.map((product) => (
         <article
@@ -87,9 +89,10 @@ import { advice } from "../../../data/site-config";
   const filters = document.querySelector<HTMLElement>("#filtros");
   const status = document.querySelector<HTMLElement>("#resultados");
   const empty = document.querySelector<HTMLElement>("#sin-resultados");
+  const reset = document.querySelector<HTMLButtonElement>("#restablecer-filtros");
   const cards = [...document.querySelectorAll<HTMLElement>("[data-category]")];
 
-  if (search && category && filters && status && empty) {
+  if (search && category && filters && status && empty && reset) {
     const filter = () => {
       const terms = search.value
         .normalize("NFD")
@@ -115,6 +118,12 @@ import { advice } from "../../../data/site-config";
       category.value = selected ?? "";
     search.addEventListener("input", filter);
     category.addEventListener("change", filter);
+    reset.addEventListener("click", () => {
+      search.value = "";
+      category.value = "";
+      filter();
+      search.focus();
+    });
     filters.inert = false;
     filter();
   }
