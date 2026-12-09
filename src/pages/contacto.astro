@@ -1,0 +1,193 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHead from "../components/PageHead.astro";
+import { advice, availability, clinic, map } from "../data/site-config";
+
+const clinicForm = "contacto-clinica";
+const medicAerForm = "contacto-medicaer";
+---
+
+<BaseLayout
+  title="Contacto y citas"
+  description="Pide cita de fisioterapia respiratoria en Santa Cruz de Tenerife o consulta con MedicAer sobre equipos y accesorios."
+>
+  <PageHead
+    title="¿Cómo podemos ayudarte?"
+    lead="Si necesitas fisioterapia respiratoria, solicita una valoración. Si buscas un equipo, un recambio o asesoramiento sobre CPAP, contacta con MedicAer."
+  />
+  <div class="section wrap split">
+    <div>
+      <section id="cita">
+        <h2>Pedir cita</h2>
+        <p>Clínica Respira Conmigo</p>
+        <p class="actions">
+          <a class="button" href={"tel:" + clinic.tel}>
+            Llamar al {clinic.phone}
+          </a>
+        </p>
+        <p>
+          <a href={"mailto:" + clinic.email}>{clinic.email}</a>
+        </p>
+      </section>
+      <section id="consulta">
+        <h2>Consultar con MedicAer</h2>
+        <div class="actions">
+          <a class="button" href={availability}>Consultar disponibilidad</a>
+          <a class="button secondary" href={advice}>Solicitar asesoramiento</a>
+        </div>
+        <p>
+          <a href={"mailto:" + clinic.medicAerEmail}>{clinic.medicAerEmail}</a>
+        </p>
+      </section>
+      <section>
+        <h2>Cómo llegar</h2>
+        <p>{clinic.address}</p>
+        <p>Consulta el horario de atención en el <a href={"tel:" + clinic.tel}>{clinic.phone}</a>.</p>
+        <a class="breadcrumb" href={map}>
+          Abrir mapa y ver indicaciones ↗
+        </a>
+      </section>
+    </div>
+    <section id="escribenos">
+      <h2>Escríbenos</h2>
+      <p id="aviso-mensaje">Cuéntanos cómo podemos ayudarte. Evita incluir datos clínicos.</p>
+      {
+        [clinicForm, medicAerForm].map((name) => (
+          <form name={name} method="POST" data-netlify="true" netlify-honeypot="web" hidden>
+            <input name="web" />
+            <input name="nombre" />
+            <input name="email" type="email" />
+            <input name="motivo" />
+            <input name="producto" />
+            <textarea name="mensaje"></textarea>
+            <input name="privacidad" />
+          </form>
+        ))
+      }
+      <form
+        class="contact-form"
+        id="contacto"
+        method="POST"
+        action="/contacto/"
+        data-clinic-form={clinicForm}
+        data-medicaer-form={medicAerForm}
+        hidden
+      >
+        <input type="hidden" name="form-name" value={clinicForm} />
+        <input name="web" autocomplete="off" tabindex="-1" hidden />
+        <label>
+          Nombre
+          <input name="nombre" autocomplete="name" maxlength="100" required />
+        </label>
+        <label>
+          Correo electrónico
+          <input
+            name="email"
+            type="email"
+            autocomplete="email"
+            maxlength="150"
+            required
+          />
+        </label>
+        <label>
+          Área de interés
+          <select name="motivo">
+            <option value="cita">Pedir cita de fisioterapia</option>
+            <option value="disponibilidad">
+              MedicAer · Consultar disponibilidad
+            </option>
+            <option value="asesoramiento">
+              MedicAer · Solicitar asesoramiento
+            </option>
+            <option value="informacion">MedicAer · Solicitar información</option>
+          </select>
+        </label>
+        <p id="referencia-consulta" hidden></p>
+        <label>
+          Mensaje
+          <textarea name="mensaje" rows="5" maxlength="2000" aria-describedby="aviso-mensaje" required></textarea>
+        </label>
+        <div class="check">
+          <input
+            aria-label="He leído la política de privacidad"
+            type="checkbox"
+            id="privacidad"
+            name="privacidad"
+            value="aceptada"
+            required
+          />
+          <span>
+            <label for="privacidad">He leído la política de privacidad.</label>
+            <a href="/politica-de-privacidad/">
+              Leer la política de privacidad
+            </a>
+          </span>
+        </div>
+        <button class="button" type="submit">Enviar mensaje</button>
+        <p id="estado-contacto" role="status"></p>
+      </form>
+    </section>
+  </div>
+</BaseLayout>
+<script>
+  const form = document.querySelector<HTMLFormElement>("#contacto");
+  const area = form?.querySelector<HTMLSelectElement>("[name=motivo]");
+  const reference = document.querySelector("#referencia-consulta");
+  const status = document.querySelector("#estado-contacto");
+  const button = form?.querySelector<HTMLButtonElement>("[type=submit]");
+  const message = form?.querySelector<HTMLTextAreaElement>("[name=mensaje]");
+  if (form && area && reference instanceof HTMLElement && status && button && message) {
+    const params = new URLSearchParams(location.search);
+    const reason = params.get("motivo");
+    const product = (params.get("producto") ?? "")
+      .replace(/[\r\n]/g, " ")
+      .slice(0, 180);
+    const initialArea = Array.from(area.options).find((option) => option.value === reason)?.value ?? "cita";
+    area.value = initialArea;
+    const updateReference = () => {
+      reference.hidden = !product || area.value === "cita";
+      reference.textContent = reference.hidden ? "" : "Producto: " + product;
+    };
+    area.addEventListener("change", updateReference);
+    updateReference();
+    form.hidden = false;
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (button.disabled) return;
+      if (!message.value.trim()) {
+        message.focus();
+        status.textContent = "Escribe un mensaje antes de enviarlo.";
+        return;
+      }
+      const fields = new FormData(form);
+      const isClinic = area.value === "cita";
+      const formName = isClinic ? form.dataset.clinicForm : form.dataset.medicaerForm;
+      if (!formName) return;
+      fields.set("form-name", formName);
+      fields.set("motivo", area.selectedOptions[0].text);
+      fields.set("mensaje", message.value.trim());
+      if (product && !isClinic) fields.set("producto", product);
+      const body = new URLSearchParams();
+      for (const [name, value] of fields) {
+        if (typeof value === "string") body.append(name, value);
+      }
+      button.disabled = true;
+      status.textContent = "Enviando mensaje…";
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          body,
+        });
+        if (!response.ok) throw new Error("No se pudo enviar el formulario");
+        form.reset();
+        area.value = initialArea;
+        updateReference();
+        status.textContent = "Mensaje enviado. Te responderemos por correo electrónico.";
+      } catch {
+        status.textContent = "No se pudo enviar el mensaje. Puedes reintentarlo o llamarnos al teléfono de esta página.";
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+</script>

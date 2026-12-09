@@ -1,0 +1,26 @@
+{
+  "name": "respira-conmigo",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "vite preview --config preview.config.mjs",
+    "astro": "astro",
+    "catalog:images": "node scripts/sync-catalog-images.mjs",
+    "check:site": "node scripts/check-site.mjs"
+  },
+  "dependencies": {
+    "@lucide/astro": "^1.89.0",
+    "astro": "^7.4.14",
+    "papaparse": "^5.7.1"
+  },
+  "devDependencies": {
+    "@types/papaparse": "^5.5.2",
+    "sharp": "0.35.6",
+    "vite": "8.4.2"
+  }
+}

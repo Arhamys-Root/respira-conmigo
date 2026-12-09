@@ -1,0 +1,121 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import LinkList from "../components/LinkList.astro";
+import PageHead from "../components/PageHead.astro";
+import { pages } from "../data/editorial-pages";
+import { resources } from "../data/resource-articles";
+import { products } from "../data/catalog";
+import {
+  advice,
+  appointment,
+  availability,
+  catalogRoot,
+  clinicalLinks,
+  clinicalRoot,
+  medicAerLinks,
+  origin,
+} from "../data/site-config";
+export function getStaticPaths() {
+  return pages.map((page) => ({
+    params: { editorial: page.slug },
+    props: { page },
+  }));
+}
+const { page } = Astro.props;
+const area = page.slug.startsWith("medicaer");
+const sinusAccessory = products.find((product) => product.id === "1426");
+const legal = [
+  "aviso-legal",
+  "politica-de-privacidad",
+  "politica-de-cookies",
+].includes(page.slug);
+const groups: Record<string, string[][]> = {
+  clinical: clinicalLinks,
+  medic: medicAerLinks,
+  resources: [
+    ...resources.map((article) => [
+      article.title,
+      "/recursos/" + article.slug + "/",
+    ]),
+    ["Preguntas frecuentes", "/preguntas-frecuentes/"],
+  ],
+  devices: [
+    ["Ver dispositivos de entrenamiento muscular", catalogRoot + "?categoria=entrenamiento"],
+    ["Ver catálogo", catalogRoot],
+  ],
+  nasal: sinusAccessory ? [["Consultar el recambio PARI LC Sprint Sinus", sinusAccessory.url]] : [],
+  cpap: [["Ver catálogo de sueño y CPAP", catalogRoot + "?categoria=sueno"]],
+  services: [
+    ["Poligrafía cardiorrespiratoria", "/medicaer/poligrafia/"],
+    ["MedicAer Care", "/medicaer/medicaer-care/"],
+    medicAerLinks[1],
+  ],
+};
+const consultationLabels: Record<string, string> = {
+  "fisioterapia-respiratoria-tenerife": "Solicitar valoración",
+  "fisioterapia-respiratoria-en-ninos": "Pedir cita pediátrica",
+  "fisioterapia-respiratoria-adultos": "Solicitar valoración",
+  "via-aerea-superior": "Solicitar valoración",
+  "musculatura-respiratoria": "Valorar mi fuerza respiratoria",
+  "entrenamiento-al-esfuerzo": "Consultar programas",
+  prehabilitacion: "Solicitar valoración",
+  fotobiomodulacion: "Consultar indicación",
+  "medicaer/alquiler-autocpap": "Consultar disponibilidad",
+  "medicaer/mascarillas-y-recambios": "Consultar compatibilidad",
+  "medicaer/poligrafia": "Consultar estudio",
+  "medicaer/medicaer-care": "Consultar MedicAer Care",
+};
+const consultationUrl = area ? (page.group === "rental" ? availability : advice) : appointment;
+const links = groups[page.group]?.filter(
+  ([, href]) => href !== "/" + page.slug + "/",
+);
+const schema =
+  page.group === "person"
+    ? {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        name: page.title,
+        jobTitle: page.heading,
+        url: new URL("/isabel-zaldua/", origin).href,
+        worksFor: { "@id": origin + "/#clinica" },
+      }
+    : undefined;
+---
+
+<BaseLayout title={page.title} description={page.intro} schema={schema}>
+  <PageHead
+    title={page.title}
+    lead={page.heading}
+    parent={
+      page.slug.startsWith("medicaer/")
+        ? ["MedicAer", "/medicaer/"]
+        : clinicalLinks.some(([, href]) => href === "/" + page.slug + "/")
+          ? ["Respira Conmigo", clinicalRoot]
+          : undefined
+    }
+  />
+  <div class="wrap section split">
+    <article class="prose">
+      <p class="lead">{page.intro}</p>
+      {page.blocks.map(([heading, copy]) => (
+        <section>
+          <h2>{heading}</h2>
+          <p>{copy}</p>
+        </section>
+      ))}
+      {!legal && page.group !== "resources" && (
+        <p class="actions">
+          <a class="button" href={consultationUrl}>
+            {consultationLabels[page.slug] ?? (area ? "Solicitar asesoramiento" : "Pedir cita")}
+          </a>
+          {page.slug === "medicaer" && <a class="button secondary" href={catalogRoot}>Ver catálogo</a>}
+        </p>
+      )}
+    </article>
+    {links && links.length > 0 && (
+      <aside aria-label="Páginas relacionadas">
+        <LinkList links={links} />
+      </aside>
+    )}
+  </div>
+</BaseLayout>

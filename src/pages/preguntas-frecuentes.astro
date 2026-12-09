@@ -1,0 +1,58 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHead from "../components/PageHead.astro";
+const faq = [
+  [
+    "¿Necesito derivación médica?",
+    "Depende del motivo de consulta y tu situación. Si durante la valoración vemos que hace falta una valoración médica o de otro profesional, te orientaremos.",
+  ],
+  [
+    "¿Qué ocurre en la primera valoración?",
+    "Revisamos síntomas, antecedentes, tratamientos y objetivos. Según el caso, podemos valorar el patrón respiratorio, la auscultación, la saturación, la tos, la fuerza muscular y la tolerancia al esfuerzo.",
+  ],
+  [
+    "¿En qué situaciones se utiliza la fisioterapia respiratoria?",
+    "Puede estar indicada en enfermedad pulmonar, dificultades de vía aérea superior, debilidad muscular respiratoria, cirugía o problemas de tolerancia al ejercicio, según la valoración.",
+  ],
+  [
+    "¿Se puede hacer fisioterapia respiratoria en bebés?",
+    "Sí, cuando hay indicación. La valoración y las técnicas se adaptan a la edad y al momento clínico.",
+  ],
+  [
+    "¿Qué son PIM y PEM?",
+    "Son medidas de presión inspiratoria y espiratoria máximas. Ayudan a valorar la fuerza muscular respiratoria y orientar el entrenamiento cuando procede.",
+  ],
+  [
+    "¿Cuántas sesiones necesitaré?",
+    "Depende de tu situación, los objetivos y la respuesta al tratamiento. Tras la valoración podemos orientar la frecuencia adecuada.",
+  ],
+  [
+    "¿Cómo se monitoriza el ejercicio?",
+    "Según el caso, se ajusta el ejercicio en función de la saturación, la frecuencia cardiaca, la disnea, la fatiga y la respuesta al esfuerzo.",
+  ],
+  [
+    "¿Cómo consulto la disponibilidad de un dispositivo?",
+    "Abre su ficha en el catálogo MedicAer y selecciona Consultar disponibilidad. También puedes pedir orientación sobre el ajuste o la compatibilidad.",
+  ],
+];
+---
+
+<BaseLayout
+  title="Preguntas frecuentes"
+  description="Resuelve dudas sobre la valoración respiratoria, la atención pediátrica, el ejercicio monitorizado y los dispositivos de MedicAer."
+>
+  <PageHead title="Preguntas frecuentes" />
+  <div class="section wrap narrow">
+    {faq.map(([question, answer]) => (
+      <details class="faq">
+        <summary>{question}</summary>
+        <p>{answer}</p>
+      </details>
+    ))}
+    <p>
+      <a class="breadcrumb" href="/contacto/">
+        Contactar ↗
+      </a>
+    </p>
+  </div>
+</BaseLayout>

@@ -1,0 +1,179 @@
+---
+import "../styles/global.css";
+import { Mail, Phone } from "@lucide/astro";
+import { appointment, clinic, navigation, origin } from "../data/site-config";
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  schema?: object;
+  noindex?: boolean;
+  siteName?: string;
+  type?: "website" | "article";
+}
+const brand = "/brand/respira-conmigo.webp";
+const {
+  title,
+  description,
+  image = "/brand/respira-conmigo-social.png",
+  schema,
+  noindex = false,
+  siteName = "Respira Conmigo",
+  type = "website",
+} = Astro.props;
+const path = Astro.url.pathname;
+const canonical = new URL(path, origin).href;
+const brandedTitle = title + " | " + siteName;
+const pageTitle = brandedTitle.length <= 60 ? brandedTitle : title;
+const socialImage = new URL(image, origin).href;
+const staging = process.env.STAGING_NOINDEX === "1";
+const whatsapp = "https://wa.me/" + clinic.tel.replace(/\D/g, "");
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    {(noindex || staging) && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.ico" sizes="64x64" />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={socialImage} />
+    <meta
+      property="og:image:alt"
+      content={
+        image.startsWith("/brand/")
+          ? "Logotipo de Clínica Respira Conmigo"
+          : title
+      }
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+    {schema && (
+      <script
+        type="application/ld+json"
+        set:html={JSON.stringify(schema).replaceAll("<", "\\u003c")}
+      />
+    )}
+  </head>
+  <body>
+    <a class="skip" href="#contenido">
+      Saltar al contenido
+    </a>
+    <div class="topline">
+      <div class="wrap">
+        <a href={"tel:" + clinic.tel}>
+          <Phone size={15} aria-hidden="true" />
+          {clinic.phone}
+        </a>
+        <a class="topline-email" href={"mailto:" + clinic.email}>
+          <Mail size={15} aria-hidden="true" />
+          <span>{clinic.email}</span>
+        </a>
+        <div class="topline-social">
+          <a href={clinic.social.facebook} aria-label="Respira Conmigo en Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M14 21v-8h2.7l.4-3H14V8.1c0-.9.3-1.6 1.6-1.6h1.7V3.8c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1V10H8v3h2.9v8H14Z" />
+            </svg>
+          </a>
+          <a href={clinic.social.x} aria-label="Respira Conmigo en X">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.4l7.3-8.4L2 2h6.5l4.4 6.7L18.9 2Zm-1.1 18h1.7L7.5 4H5.7l12.1 16Z" />
+            </svg>
+          </a>
+          <a href={clinic.social.instagram} aria-label="Respira Conmigo en Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <img
+            src={brand}
+            alt="Respira Conmigo · Inicio"
+            width="360"
+            height="177"
+          />
+        </a>
+        <nav class="desktop-nav" aria-label="Principal">
+          {navigation.map(([label, url]) => (
+            <a href={url} aria-current={path === url ? "page" : undefined}>
+              {label}
+            </a>
+          ))}
+        </nav>
+        <a class="button header-cta" href={appointment}>
+          Pedir cita <span aria-hidden="true">↗</span>
+        </a>
+        <details class="mobile-nav">
+          <summary>Menú</summary>
+          <nav aria-label="Principal">
+            {navigation.map(([label, url]) => (
+              <a href={url} aria-current={path === url ? "page" : undefined}>
+                {label}
+              </a>
+            ))}
+            <a href={appointment}>Pedir cita</a>
+          </nav>
+        </details>
+      </div>
+    </header>
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div>
+          <a class="brand" href="/">
+            <img
+              src={brand}
+              alt="Respira Conmigo · Inicio"
+              width="360"
+              height="177"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+          <p>{clinic.address}</p>
+          <a href={"tel:" + clinic.tel}>{clinic.phone}</a>
+        </div>
+        <div>
+          <h2>Atención respiratoria</h2>
+          <a href="/fisioterapia-respiratoria-tenerife/">Respira Conmigo</a>
+          <a href="/medicaer/">MedicAer Canarias</a>
+          <a href="/preguntas-frecuentes/">Preguntas frecuentes</a>
+        </div>
+        <div>
+          <h2>Información</h2>
+          <a href="/contacto/">Contacto</a>
+          <a href="/aviso-legal/">Aviso legal</a>
+          <a href="/politica-de-privacidad/">Privacidad</a>
+          <a href="/politica-de-cookies/">Cookies</a>
+        </div>
+      </div>
+    </footer>
+    <a
+      class="whatsapp-chat"
+      href={whatsapp}
+      aria-label={`Abrir chat de WhatsApp con el ${clinic.phone}`}
+    >
+      <Phone size={26} stroke-width={2.5} aria-hidden="true" />
+    </a>
+  </body>
+</html>

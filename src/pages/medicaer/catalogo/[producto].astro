@@ -1,0 +1,149 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import PageHead from "../../../components/PageHead.astro";
+import ProductImage from "../../../components/ProductImage.astro";
+import { products, categories } from "../../../data/catalog";
+import { catalogCopy } from "../../../data/catalog-copy";
+import { catalogRoot, origin } from "../../../data/site-config";
+export function getStaticPaths() {
+  return products.map((product) => ({
+    params: { producto: product.slug },
+    props: { product },
+  }));
+}
+const { product } = Astro.props;
+const paragraphs = [
+  ...new Set(catalogCopy[product.id] ? [catalogCopy[product.id]] : [product.summary, product.description]),
+].filter(Boolean).flatMap((copy) => copy.split(/\n+/));
+const description = paragraphs.join(" ");
+const productMetadata: Record<
+  string,
+  { title?: string; description?: string }
+> = {
+  "1378": {
+    description:
+      "POWERbreathe Serie Plus Competición, referencia 91, para entrenamiento de la musculatura inspiratoria. Consulta la ficha y disponibilidad en MedicAer.",
+  },
+  "5100": {
+    description:
+      "POWERbreathe Serie Plus Deporte, referencia 158, modelo azul con resistencia seleccionable. Consulta la ficha y disponibilidad en MedicAer.",
+  },
+  "5540": { title: "Filtros de polen reutilizables DreamStation Go (2 ud.)" },
+  "1323": { title: "Mascarilla pediátrica para nebulizador Nebualdo" },
+};
+const overrides = productMetadata[product.id];
+const summary = (catalogCopy[product.id] ? product.name + ". " + description : description)
+  .replace(/\s+/g, " ")
+  .trim();
+const meta =
+  overrides?.description ??
+  (summary.length < 70
+    ? `Consulta la ficha de ${product.name}, sus características disponibles y el asesoramiento de MedicAer Canarias.`
+    : summary.length > 155
+      ? summary.slice(0, 152).replace(/\s+\S*$/, "") + "…"
+      : summary);
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  name: product.name,
+  image: product.images.length
+    ? product.images.map((image) => new URL(image, origin).href)
+    : undefined,
+  sku: product.sku || undefined,
+  brand: product.brand ? { "@type": "Brand", name: product.brand } : undefined,
+  description: description || undefined,
+};
+const consult = (reason: string) =>
+  "/contacto/?motivo=" +
+  reason +
+  "&producto=" +
+  encodeURIComponent(product.name) +
+  "#escribenos";
+---
+
+<BaseLayout
+  title={overrides?.title ?? product.name}
+  description={meta}
+  image={product.images[0]}
+  schema={schema}
+  siteName="MedicAer"
+>
+  <PageHead
+    title={product.name}
+    lead={categories[product.category]}
+    parent={["Catálogo MedicAer", catalogRoot]}
+  />
+  <div class="section wrap split">
+    <div class="gallery">
+      <ProductImage src={product.images[0]} alt={product.name} priority />
+      {product.images.slice(1).map((src, index) => (
+        <ProductImage
+          src={src}
+          alt={product.name + " · Vista " + (index + 2)}
+        />
+      ))}
+    </div>
+    <div class="prose">
+      <p class="product-price">Precio · {product.priceLabel}</p>
+      {description && (
+        <section>
+          <h2>Información del producto</h2>
+          {paragraphs.map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+        </section>
+      )}
+      {(product.sku || product.brand || product.attributes.length > 0) && (
+        <dl>
+          {product.sku && (
+            <>
+              <dt>Referencia</dt>
+              <dd>{product.sku}</dd>
+            </>
+          )}
+          {product.brand && (
+            <>
+              <dt>Marca</dt>
+              <dd>{product.brand}</dd>
+            </>
+          )}
+          {product.attributes.map(({ name, value }) => (
+            <>
+              <dt>{name}</dt>
+              <dd>{value}</dd>
+            </>
+          ))}
+        </dl>
+      )}
+      {product.variants.length > 0 && (
+        <section>
+          <h2>Variantes</h2>
+          <ul>
+            {product.variants.map((variant) => (
+              <li>
+                {variant.attributes
+                  .map((attr) => attr.name + " " + attr.value)
+                  .join(" · ") || variant.name}
+                {variant.sku && " · Referencia " + variant.sku}
+                {" · "}
+                {variant.price ? variant.price + " €" : "Consultar precio"}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      <p>
+        Consulta con MedicAer la disponibilidad, el uso y la compatibilidad con
+        tu equipo.
+      </p>
+      <div class="actions">
+        <a class="button" href={consult("disponibilidad")}>
+          Consultar disponibilidad
+        </a>
+        <a class="button secondary" href={consult("asesoramiento")}>
+          Necesito asesoramiento
+        </a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

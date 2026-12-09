@@ -1,0 +1,258 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import LinkList from "../components/LinkList.astro";
+import ProductImage from "../components/ProductImage.astro";
+import { products } from "../data/catalog";
+const featured = ["6223", "5177", "1380"].flatMap((id) =>
+  products.filter((product) => product.id === id),
+);
+import {
+  advice,
+  appointment,
+  availability,
+  catalogRoot,
+  clinic,
+  clinicalLinks,
+  information,
+  map,
+  medicAerLinks,
+  origin,
+} from "../data/site-config";
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "MedicalClinic",
+  "@id": origin + "/#clinica",
+  name: "Clínica Respira Conmigo",
+  url: origin,
+  telephone: clinic.tel,
+  email: clinic.email,
+  hasMap: map,
+  sameAs: Object.values(clinic.social),
+  parentOrganization: {
+    "@type": "Organization",
+    name: "MedicAer Canarias",
+    url: origin + "/medicaer/",
+  },
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Calle Pérez de Rozas, 34",
+    postalCode: "38004",
+    addressLocality: "Santa Cruz de Tenerife",
+    addressCountry: "ES",
+  },
+};
+---
+
+<BaseLayout
+  title="Clínica respiratoria y MedicAer Canarias"
+  description="Fisioterapia respiratoria para bebés, niños y adultos en Tenerife. MedicAer Canarias ofrece asesoramiento sobre sueño, CPAP y dispositivos respiratorios."
+  schema={schema}
+>
+  <section class="hero">
+    <div class="breath-lines" aria-hidden="true">
+      {Array.from({ length: 8 }, (_, ring) => (
+        <i style={`--ring:${ring}`}></i>
+      ))}
+    </div>
+    <div class="wrap">
+      <p class="kicker">Cuidado respiratorio en Tenerife</p>
+      <h1>
+        Respirar bien
+        <br /> lo cambia todo.
+      </h1>
+      <p class="lead">
+        Fisioterapia respiratoria en Tenerife y asesoramiento sobre sueño, CPAP
+        y dispositivos con MedicAer Canarias.
+      </p>
+      <div class="entry-grid">
+        <article class="entry">
+          <p class="kicker">Fisioterapia respiratoria</p>
+          <h2>Clínica Respira Conmigo</h2>
+          <p>
+            Fisioterapia respiratoria para bebés, niños y adultos. Más de 20 años de experiencia profesional.
+          </p>
+          <a class="button" href={appointment}>
+            Pedir cita <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+        <article class="entry">
+          <p class="kicker">Sueño y dispositivos</p>
+          <h2>MedicAer Canarias</h2>
+          <p>
+            Asesoramiento sobre CPAP, mascarillas, recambios y dispositivos
+            respiratorios.
+          </p>
+          <a class="button" href="/medicaer/">
+            Conocer MedicAer <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">Cómo trabajamos</p>
+        <h2>Respirar es mucho más que mover aire.</h2>
+        <p class="kicker">Valoramos · Tratamos · Entrenamos · Reevaluamos</p>
+        <p class="lead">
+          La valoración nos ayuda a entender qué ocurre, acordar objetivos y
+          decidir qué puede aportar la fisioterapia respiratoria.
+        </p>
+      </div>
+      <div>
+        <h3>Áreas de atención</h3>
+        <LinkList links={clinicalLinks.slice(0, 6)} />
+      </div>
+    </div>
+  </section>
+  <section class="section tinted">
+    <div class="wrap split">
+      <div>
+        <h2>Ejercicio adaptado y monitorizado</h2>
+        <p>
+          Programas individualizados y progresivos. Según el caso, controlamos
+          la saturación, la frecuencia cardiaca, la disnea, la fatiga y la
+          tolerancia al esfuerzo.
+        </p>
+        <p>Ajustamos el tipo de ejercicio, la intensidad y la progresión según la valoración de cada persona.</p>
+        <a class="breadcrumb" href={clinicalLinks[6][1]}>
+          Conocer el programa de ejercicio ↗
+        </a>
+      </div>
+      <div>
+        <p class="kicker">Dirección clínica</p>
+        <h2>Isabel Zaldúa Ponce</h2>
+        <p>
+          Enfermera, fisioterapeuta respiratoria y directora de la clínica. Más
+          de 20 años de experiencia, tutora de prácticas clínicas en la Universidad
+          Europea de Canarias y beneficiaria de la Beca SEPAR Solidaria 2014.
+        </p>
+        <a class="breadcrumb" href="/isabel-zaldua/">
+          Conocer su trayectoria ↗
+        </a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <h2>Una clínica pensada para cuidar la respiración</h2>
+        <p>
+          Espacios de valoración, atención pediátrica, tratamiento individual y
+          ejercicio adaptado en Santa Cruz de Tenerife.
+        </p>
+        <p>Primero valoramos. Después decidimos qué necesitamos.</p>
+        <a class="breadcrumb" href="/la-clinica/">
+          Conocer la clínica ↗
+        </a>
+      </div>
+      <div class="editorial-band">
+        <h3>Fotobiomodulación</h3>
+        <p>
+          Una herramienta complementaria que puede incorporarse al plan
+          individual tras la valoración.
+        </p>
+        <a class="breadcrumb" href="/fotobiomodulacion/">
+          Consultar en qué casos se utiliza ↗
+        </a>
+      </div>
+    </div>
+  </section>
+  <section class="section tinted">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">MedicAer Canarias</p>
+        <h2>Sueño, CPAP y soluciones respiratorias</h2>
+        <p>
+          Consulta equipos y accesorios o solicita orientación sobre
+          compatibilidad y adaptación.
+        </p>
+        <div class="actions">
+          <a class="button" href="/medicaer/">
+            Conocer MedicAer
+          </a>
+          <a class="button secondary" href={advice}>
+            Necesito asesoramiento
+          </a>
+        </div>
+        <a class="breadcrumb" href={availability}>
+          Consultar disponibilidad ↗
+        </a>
+      </div>
+      <LinkList links={medicAerLinks} />
+      {featured.length > 0 && (
+        <div class="featured">
+          {featured.map((product) => (
+            <article>
+              <ProductImage src={product.images[0]} alt={product.name} />
+              <h3>
+                <a href={product.url}>{product.name}</a>
+              </h3>
+            </article>
+          ))}
+        </div>
+      )}
+      <div>
+        <h3>Catálogo MedicAer</h3>
+        <a class="button secondary" href={catalogRoot}>Ver catálogo MedicAer</a>
+        <a class="breadcrumb" href={information}>Solicitar información ↗</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <h2>Cómo empezamos</h2>
+      <ol class="steps">
+        <li>
+          <strong>Valoración.</strong> Conocemos tu situación.
+        </li>
+        <li>
+          <strong>Objetivos.</strong> Acordamos qué trabajar.
+        </li>
+        <li>
+          <strong>Tratamiento.</strong> Adaptamos el plan.
+        </li>
+        <li>
+          <strong>Seguimiento.</strong> Revisamos la evolución.
+        </li>
+      </ol>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <h2>Recursos para cuidar tu respiración</h2>
+        <LinkList
+          links={[
+            ["Pediatría", "/recursos/fisioterapia-en-bebes/"],
+            ["Vía aérea superior y sueño", "/recursos/respiracion-nasal-y-sueno/"],
+            ["Bronquiectasias", "/recursos/aclaramiento-bronquiectasias/"],
+            ["Musculatura respiratoria", "/recursos/cuando-entrenar-musculatura-respiratoria/"],
+            ["Cirugía y prehabilitación", "/recursos/preparar-una-cirugia/"],
+            ["Ver todos los recursos", "/recursos/"],
+            ["Preguntas frecuentes", "/preguntas-frecuentes/"],
+          ]}
+        />
+      </div>
+      <div>
+        <h2>Opiniones en Google</h2>
+        <p>{clinic.address}</p>
+        <p>
+          <a class="breadcrumb" href={map}>
+            Ver la ficha y las reseñas en Google ↗
+          </a>
+        </p>
+        <p><strong>Respirar bien lo cambia todo. Respira Conmigo.</strong></p>
+        <div class="actions">
+          <a class="button" href={appointment}>
+            Pedir cita
+          </a>
+          <a class="button secondary" href={map}>
+            Cómo llegar
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

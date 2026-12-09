@@ -1,0 +1,17 @@
+---
+interface Props {
+  links: string[][];
+}
+const { links } = Astro.props;
+---
+
+<ul class="list-links">
+  {links.map(([label, url]) => (
+    <li>
+      <a href={url}>
+        {label}
+        <span aria-hidden="true">↗</span>
+      </a>
+    </li>
+  ))}
+</ul>

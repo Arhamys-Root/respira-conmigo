@@ -1,0 +1,110 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import PageHead from "../../../components/PageHead.astro";
+import ProductImage from "../../../components/ProductImage.astro";
+import { categories, normalize, products } from "../../../data/catalog";
+import { advice } from "../../../data/site-config";
+---
+
+<BaseLayout
+  title="Catálogo MedicAer"
+  description="Consulta equipos CPAP, mascarillas, recambios y dispositivos respiratorios. Solicita orientación sobre compatibilidad y disponibilidad."
+>
+  <PageHead
+    title="Catálogo MedicAer"
+    lead="Encuentra equipos, accesorios y dispositivos respiratorios. Si tienes dudas sobre cuál puede ser adecuado para ti, podemos orientarte antes de elegir."
+    parent={["MedicAer", "/medicaer/"]}
+  />
+  <section class="section wrap" aria-label="Productos">
+    <p><a class="breadcrumb" href="/medicaer/alquiler-autocpap/">Consultar alquiler AutoCPAP ↗</a></p>
+    <div class="filters" id="filtros" hidden>
+      <label>
+        Buscar por nombre o referencia
+        <input id="buscar" type="search" />
+      </label>
+      <label>
+        Categoría
+        <select id="categoria">
+          <option value="">Todas las categorías</option>
+          {Object.entries(categories).map(([key, title]) => (
+            <option value={key}>{title}</option>
+          ))}
+        </select>
+      </label>
+    </div>
+    <p id="resultados" role="status">
+      {products.length} productos
+    </p>
+    <p id="sin-resultados" hidden>
+      Prueba a cambiar la búsqueda o a seleccionar todas las categorías.
+    </p>
+    <div class="catalog-grid">
+      {products.map((product) => (
+        <article
+          class="product-card"
+          data-category={product.category}
+          data-search={normalize(
+            [
+              product.name,
+              product.sku,
+              product.brand,
+              ...product.variants.map((item) => item.sku),
+            ].join(" "),
+          )}
+        >
+          <ProductImage src={product.images[0]} alt={product.name} />
+          <div class="product-copy">
+            <p class="kicker">{categories[product.category]}</p>
+            <h2>
+              <a href={product.url}>{product.name}</a>
+            </h2>
+            <p class="product-price">{product.priceLabel}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+    <p class="catalog-advice">
+      <a class="button secondary" href={advice}>
+        Necesito asesoramiento
+      </a>
+    </p>
+  </section>
+</BaseLayout>
+<script>
+  const search = document.querySelector<HTMLInputElement>("#buscar");
+  const category = document.querySelector<HTMLSelectElement>("#categoria");
+  const filters = document.querySelector<HTMLElement>("#filtros");
+  const status = document.querySelector<HTMLElement>("#resultados");
+  const empty = document.querySelector<HTMLElement>("#sin-resultados");
+  const cards = [...document.querySelectorAll<HTMLElement>("[data-category]")];
+
+  if (search && category && filters && status && empty) {
+    const filter = () => {
+      const terms = search.value
+        .normalize("NFD")
+        .replace(/\p{Diacritic}/gu, "")
+        .toLowerCase()
+        .trim()
+        .split(/\s+/);
+      let count = 0;
+      for (const card of cards) {
+        const matches = terms.every((term) =>
+          card.dataset.search?.includes(term),
+        );
+        card.hidden =
+          !matches ||
+          Boolean(category.value && card.dataset.category !== category.value);
+        if (!card.hidden) count++;
+      }
+      status.textContent = count === 1 ? "1 producto" : `${count} productos`;
+      empty.hidden = count > 0;
+    };
+    const selected = new URLSearchParams(location.search).get("categoria");
+    if ([...category.options].some((option) => option.value === selected))
+      category.value = selected ?? "";
+    search.addEventListener("input", filter);
+    category.addEventListener("change", filter);
+    filters.hidden = false;
+    filter();
+  }
+</script>

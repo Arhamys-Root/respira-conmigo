@@ -1,0 +1,55 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHead from "../../components/PageHead.astro";
+import { resources } from "../../data/resource-articles";
+import { origin } from "../../data/site-config";
+export function getStaticPaths() {
+  return resources.map((article) => ({
+    params: { articulo: article.slug },
+    props: { article },
+  }));
+}
+const { article } = Astro.props;
+const canonical = new URL("/recursos/" + article.slug + "/", origin).href;
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: article.title,
+  description: article.intro,
+  mainEntityOfPage: canonical,
+  inLanguage: "es",
+  publisher: {
+    "@type": "MedicalClinic",
+    name: "Clínica Respira Conmigo",
+    url: origin,
+  },
+};
+---
+
+<BaseLayout
+  title={article.title}
+  description={article.intro}
+  schema={schema}
+  type="article"
+>
+  <PageHead
+    title={article.title}
+    lead={article.heading}
+    parent={["Recursos", "/recursos/"]}
+  />
+  <article class="wrap section narrow">
+    <p class="lead">{article.intro}</p>
+    <p>Publicado por Clínica Respira Conmigo</p>
+    <div class="prose">
+      {article.sections.map(({ title, copy }) => (
+        <section>
+          <h2>{title}</h2>
+          <p>{copy}</p>
+        </section>
+      ))}
+    </div>
+    <a class="breadcrumb" href={article.href}>
+      Conocer el servicio · {article.label} ↗
+    </a>
+  </article>
+</BaseLayout>

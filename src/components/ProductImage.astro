@@ -1,0 +1,45 @@
+---
+import sharp from "sharp";
+import { existsSync } from "node:fs";
+import { resolve } from "node:path";
+interface Props {
+  src?: string;
+  alt: string;
+  priority?: boolean;
+}
+const { src, alt, priority = false } = Astro.props;
+const path = src?.startsWith("/catalogo-imagenes/")
+  ? resolve("public", src.slice(1))
+  : undefined;
+const dimensions =
+  path && existsSync(path) ? await sharp(path).metadata() : undefined;
+---
+
+<figure class="product-image">
+  {src && (
+    <img
+      src={src}
+      alt={alt}
+      width={dimensions?.width}
+      height={dimensions?.height}
+      loading={priority ? "eager" : "lazy"}
+      fetchpriority={priority ? "high" : undefined}
+      decoding="async"
+      referrerpolicy="no-referrer"
+    />
+  )}
+  <figcaption hidden={!!src}>Imagen no disponible</figcaption>
+</figure>
+<script>
+  document
+    .querySelectorAll<HTMLImageElement>(".product-image img")
+    .forEach((image) => {
+      const fallback = () => {
+        image.hidden = true;
+        const caption = image.nextElementSibling;
+        if (caption instanceof HTMLElement) caption.hidden = false;
+      };
+      image.addEventListener("error", fallback, { once: true });
+      if (image.complete && !image.naturalWidth) fallback();
+    });
+</script>

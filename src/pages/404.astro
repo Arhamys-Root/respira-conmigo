@@ -1,0 +1,20 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHead from "../components/PageHead.astro";
+---
+
+<BaseLayout
+  title="Página no encontrada"
+  description="Vuelve al inicio o consulta las vías de contacto de Respira Conmigo."
+  noindex
+>
+  <PageHead title="Página no encontrada" />
+  <div class="section wrap actions">
+    <a class="button" href="/">
+      Volver al inicio
+    </a>
+    <a class="button secondary" href="/contacto/">
+      Contactar
+    </a>
+  </div>
+</BaseLayout>

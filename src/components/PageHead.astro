@@ -1,0 +1,20 @@
+---
+interface Props {
+  title: string;
+  lead?: string;
+  parent?: string[];
+}
+const { title, lead, parent } = Astro.props;
+---
+
+<header class="page-head">
+  <div class="wrap">
+    {parent && (
+      <a class="breadcrumb" href={parent[1]}>
+        ← {parent[0]}
+      </a>
+    )}
+    <h1>{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+  </div>
+</header>
