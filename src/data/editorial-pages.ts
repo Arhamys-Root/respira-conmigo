@@ -2,6 +2,8 @@ export const pages = [
   {
     slug: "fisioterapia-respiratoria-tenerife",
     title: "Fisioterapia respiratoria en Tenerife",
+    description:
+      "Fisioterapia respiratoria para bebés, niños y adultos en Santa Cruz de Tenerife. Solicita una primera valoración en Clínica Respira Conmigo.",
     heading: "Valoramos antes de tratar",
     intro:
       "Atendemos a bebés, niños y adultos en una clínica especializada con más de 20 años de experiencia profesional. La fisioterapia respiratoria puede ayudar a manejar secreciones, mejorar la movilidad torácica, entrenar la musculatura respiratoria y recuperar capacidad funcional.",

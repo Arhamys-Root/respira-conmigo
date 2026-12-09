@@ -31,6 +31,10 @@ const productMetadata: Record<
   },
   "5540": { title: "Filtros de polen reutilizables DreamStation Go (2 ud.)" },
   "1323": { title: "Mascarilla pediátrica para nebulizador Nebualdo" },
+  "6223": {
+    description:
+      "DreamStation 2 AutoCPAP en MedicAer Canarias. Consulta la disponibilidad, los filtros del modelo y el asesoramiento sobre accesorios.",
+  },
 };
 const overrides = productMetadata[product.id];
 const summary = (catalogCopy[product.id] ? product.name + ". " + description : description)
@@ -46,6 +50,7 @@ const meta =
 const schema = {
   "@context": "https://schema.org",
   "@type": "Product",
+  url: new URL(product.url, origin).href,
   name: product.name,
   image: product.images.length
     ? product.images.map((image) => new URL(image, origin).href)
@@ -54,6 +59,9 @@ const schema = {
   brand: product.brand ? { "@type": "Brand", name: product.brand } : undefined,
   description: description || undefined,
 };
+const dreamStationFilter = product.id === "6223"
+  ? products.find(({ id }) => id === "7004")
+  : undefined;
 const consult = (reason: string) =>
   "/contacto/?motivo=" +
   reason +
@@ -131,6 +139,12 @@ const consult = (reason: string) =>
               </li>
             ))}
           </ul>
+        </section>
+      )}
+      {dreamStationFilter && (
+        <section>
+          <h2>Filtro para DreamStation 2</h2>
+          <p>Consulta la ficha del <a href={siteHref(dreamStationFilter.url)}>filtro antipolen reutilizable para DreamStation 2</a>.</p>
         </section>
       )}
       <p>

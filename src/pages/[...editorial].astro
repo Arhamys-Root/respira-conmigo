@@ -83,7 +83,7 @@ const schema =
     : undefined;
 ---
 
-<BaseLayout title={page.title} description={page.intro} schema={schema}>
+<BaseLayout title={page.title} description={page.description ?? page.intro} schema={schema}>
   <PageHead
     title={page.title}
     lead={page.heading}

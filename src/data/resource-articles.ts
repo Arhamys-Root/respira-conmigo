@@ -101,6 +101,10 @@ export const resources = [
         title: "Cómo orientan el entrenamiento",
         copy: "Cuando la valoración indica que puede ayudar, el profesional selecciona el tipo de entrenamiento y acuerda una carga inicial. En el seguimiento se revisa la respuesta y se decide si procede ajustar la carga, cambiar el enfoque o continuar con la pauta.",
       },
+      {
+        title: "Qué preguntar si ya tienes una medición",
+        copy: "Si tienes un informe previo, puedes llevarlo a la consulta. Pregunta qué representa cada medida en tu caso, cómo se relaciona con tus síntomas y cuándo tendría sentido repetirla para comparar la evolución.",
+      },
     ],
   },
   {

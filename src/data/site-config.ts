@@ -6,8 +6,7 @@ export const clinic = {
   social: {
     facebook: "https://es-es.facebook.com/respiraconmigotenerife/",
     x: "https://x.com/conmigorespira?lang=es",
-    instagram:
-      "https://www.instagram.com/clinicarespiraconmigooficial/?fbclid=IwAR18KiAZHinMUr-oKosqQKE75MNileFZi5cveQIgyaMycncOjVdtObWK4Ac",
+    instagram: "https://www.instagram.com/clinicarespiraconmigooficial/",
   },
   medicAerEmail: "info@medicaercanarias.com",
   address: "Calle Pérez de Rozas, 34 · 38004 Santa Cruz de Tenerife",

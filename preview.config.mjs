@@ -18,9 +18,15 @@ export default defineConfig({
           .map(([from, to]) => [from.replace(/\/$/, ''), to]),
       );
       const notFound = readFileSync(missingPage);
+      const directoryPages = new Set(
+        [...readFileSync(new URL('sitemap.xml', outputDirectory), 'utf8').matchAll(/<loc>(.*?)<\/loc>/g)]
+          .map(([, location]) => new URL(location).pathname),
+      );
       server.middlewares.use((request, response, next) => {
         const url = new URL(request.url ?? '/', 'http://localhost');
-        const target = redirects.get(url.pathname.replace(/\/$/, ''));
+        const canonicalPath = url.pathname + '/';
+        const target = redirects.get(url.pathname.replace(/\/$/, '')) ??
+          (directoryPages.has(canonicalPath) ? canonicalPath : undefined);
         if (!target) return next();
         response.writeHead(301, { Location: target + url.search });
         response.end();

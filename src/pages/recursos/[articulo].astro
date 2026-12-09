@@ -21,6 +21,7 @@ const schema = {
   inLanguage: "es",
   publisher: {
     "@type": "MedicalClinic",
+    "@id": origin + "/#clinica",
     name: "Clínica Respira Conmigo",
     url: origin,
   },
@@ -40,7 +41,7 @@ const schema = {
   />
   <article class="wrap section narrow">
     <p class="lead">{article.intro}</p>
-    <p>Publicado por Clínica Respira Conmigo</p>
+    <p>Publicado por <a href={siteHref("/la-clinica/")}>Clínica Respira Conmigo</a></p>
     <div class="prose">
       {article.sections.map(({ title, copy }) => (
         <section>
