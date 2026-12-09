@@ -1,4 +1,5 @@
 ---
+import { siteHref } from "../data/site-paths";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHead from "../components/PageHead.astro";
 const faq = [
@@ -50,7 +51,7 @@ const faq = [
       </details>
     ))}
     <p>
-      <a class="breadcrumb" href="/contacto/">
+      <a class="breadcrumb" href={siteHref("/contacto/")}>
         Contactar ↗
       </a>
     </p>

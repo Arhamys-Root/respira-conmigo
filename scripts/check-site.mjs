@@ -20,6 +20,8 @@ const sitemap = [...read("sitemap.xml").matchAll(/<loc>(.*?)<\/loc>/g)].map(
 );
 assert.ok(sitemap.length > 0, "Sitemap vacío.");
 const origin = sitemap[0].origin;
+const base = (process.env.PAGES_BASE_PATH ?? "").replace(/\/$/, "");
+const demo = process.env.GITHUB_PAGES_DEMO === "1";
 const canonicalPaths = new Set(sitemap.map((url) => url.pathname));
 assert.equal(canonicalPaths.size, sitemap.length, "Sitemap con URLs repetidas.");
 assert.equal(canonicalPaths.size, pages.size - 1, "Cobertura incorrecta del sitemap.");
@@ -33,10 +35,12 @@ assert.ok(pages.get("/404.html")?.includes('name="robots" content="noindex"'));
 let references = 0;
 for (const [pathname, html] of pages) {
   if (pathname !== "/404.html") assert.ok(canonicalPaths.has(pathname), pathname);
-  for (const [, href] of html.matchAll(/\b(?:href|src)="(\/[^"]*|#[^"]+)"/g)) {
-    const url = new URL(href.replaceAll("&amp;", "&"), origin + pathname);
+  if (demo) assert.ok(html.includes('name="robots" content="noindex"'), pathname);
+  for (const [, href] of html.matchAll(/\b(?:href|src|action)="(\/[^"]*|#[^"]+)"/g)) {
+    const url = new URL(href.replaceAll("&amp;", "&"), origin + base + pathname);
     if (url.origin !== origin) continue;
-    const target = decodeURIComponent(url.pathname);
+    assert.ok(url.pathname.startsWith(base + "/"), pathname + " → " + href);
+    const target = decodeURIComponent(url.pathname.slice(base.length));
     assert.ok(pages.has(target) || paths.has(target), pathname + " → " + href);
     if (url.hash) {
       const id = decodeURIComponent(url.hash.slice(1));
@@ -56,8 +60,12 @@ for (const line of redirects) {
 }
 
 const contact = pages.get("/contacto/");
-for (const formName of ["contacto-clinica", "contacto-medicaer"]) {
-  assert.ok(contact?.includes(`<form name="${formName}" method="POST" data-netlify="true"`), formName);
+if (demo) {
+  assert.ok(contact && !contact.includes('name="mensaje"'), "La demo no debe recoger mensajes.");
+} else {
+  for (const formName of ["contacto-clinica", "contacto-medicaer"]) {
+    assert.ok(contact?.includes(`<form name="${formName}" method="POST" data-netlify="true"`), formName);
+  }
+  assert.ok(contact?.includes('name="mensaje"'));
 }
-assert.ok(contact?.includes('name="mensaje"'));
 console.log(`${pages.size} páginas, ${references} referencias locales y ${redirects.length} redirecciones comprobadas.`);

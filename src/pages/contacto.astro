@@ -1,10 +1,12 @@
 ---
+import { siteHref } from "../data/site-paths";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHead from "../components/PageHead.astro";
 import { advice, availability, clinic, map } from "../data/site-config";
 
 const clinicForm = "contacto-clinica";
 const medicAerForm = "contacto-medicaer";
+const demo = process.env.GITHUB_PAGES_DEMO === "1";
 ---
 
 <BaseLayout
@@ -32,8 +34,8 @@ const medicAerForm = "contacto-medicaer";
       <section id="consulta">
         <h2>Consultar con MedicAer</h2>
         <div class="actions">
-          <a class="button" href={availability}>Consultar disponibilidad</a>
-          <a class="button secondary" href={advice}>Solicitar asesoramiento</a>
+          <a class="button" href={siteHref(availability)}>Consultar disponibilidad</a>
+          <a class="button secondary" href={siteHref(advice)}>Solicitar asesoramiento</a>
         </div>
         <p>
           <a href={"mailto:" + clinic.medicAerEmail}>{clinic.medicAerEmail}</a>
@@ -50,6 +52,10 @@ const medicAerForm = "contacto-medicaer";
     </div>
     <section id="escribenos">
       <h2>Escríbenos</h2>
+      {demo ? (
+        <p>El envío de mensajes se habilitará en la web definitiva. Esta página sirve para revisar el diseño y las opciones de contacto.</p>
+      ) : (
+      <>
       <p id="aviso-mensaje">Cuéntanos cómo podemos ayudarte. Evita incluir datos clínicos.</p>
       {
         [clinicForm, medicAerForm].map((name) => (
@@ -68,7 +74,7 @@ const medicAerForm = "contacto-medicaer";
         class="contact-form"
         id="contacto"
         method="POST"
-        action="/contacto/"
+        action={siteHref("/contacto/")}
         data-clinic-form={clinicForm}
         data-medicaer-form={medicAerForm}
         hidden
@@ -118,7 +124,7 @@ const medicAerForm = "contacto-medicaer";
           />
           <span>
             <label for="privacidad">He leído la política de privacidad.</label>
-            <a href="/politica-de-privacidad/">
+            <a href={siteHref("/politica-de-privacidad/")}>
               Leer la política de privacidad
             </a>
           </span>
@@ -126,6 +132,8 @@ const medicAerForm = "contacto-medicaer";
         <button class="button" type="submit">Enviar mensaje</button>
         <p id="estado-contacto" role="status"></p>
       </form>
+      </>
+      )}
     </section>
   </div>
 </BaseLayout>

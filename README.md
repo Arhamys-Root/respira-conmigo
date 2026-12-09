@@ -45,6 +45,8 @@ El catálogo y las fichas muestran en euros el valor de `Precio normal` del CSV.
 
 ## Publicación y migración
 
+La [demo de revisión](https://arhamys-root.github.io/respira-conmigo/) se genera en GitHub Pages al actualizar `main`. El flujo de GitHub Actions aplica el prefijo del repositorio, añade `noindex` y desactiva el envío del formulario en esa compilación.
+
 1. Compila y sirve `dist/` en alojamiento estático con URLs de directorio. Habilita HTTPS, compresión Brotli o gzip para texto, caché para recursos con huella y una página 404 con código HTTP 404 real.
 2. Para revisión, protege el entorno de pruebas con acceso privado, con la cabecera `X-Robots-Tag: noindex` o compilando con la variable `STAGING_NOINDEX=1`. En PowerShell ejecuta `$env:STAGING_NOINDEX='1'; npm.cmd run build` y luego `Remove-Item Env:STAGING_NOINDEX` para limpiar la variable. Compila de nuevo para producción y verifica que `origin` en `src/data/site-config.ts` coincida con el dominio definitivo.
 3. Conserva una copia del WordPress y sus exportaciones. `public/_redirects` contiene 61 reglas para rutas antiguas de respiraconmigo.com con destino equivalente. `npm run preview` sirve estas reglas como redirecciones HTTP 301. Si el proveedor usa otro formato, traslada las reglas y comprueba los estados tras desplegar. El [inventario de URLs antiguas](./docs/seo/legacy-url-inventory.json) conserva las equivalencias y las rutas por revisar en los dos dominios de WordPress.

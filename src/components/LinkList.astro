@@ -1,4 +1,5 @@
 ---
+import { siteHref } from "../data/site-paths";
 interface Props {
   links: string[][];
 }
@@ -8,7 +9,7 @@ const { links } = Astro.props;
 <ul class="list-links">
   {links.map(([label, url]) => (
     <li>
-      <a href={url}>
+      <a href={siteHref(url)}>
         {label}
         <span aria-hidden="true">↗</span>
       </a>

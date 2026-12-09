@@ -1,4 +1,5 @@
 ---
+import { siteHref } from "../data/site-paths";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import LinkList from "../components/LinkList.astro";
 import ProductImage from "../components/ProductImage.astro";
@@ -71,7 +72,7 @@ const schema = {
           <p>
             Fisioterapia respiratoria para bebés, niños y adultos. Más de 20 años de experiencia profesional.
           </p>
-          <a class="button" href={appointment}>
+          <a class="button" href={siteHref(appointment)}>
             Pedir cita <span aria-hidden="true">↗</span>
           </a>
         </article>
@@ -82,7 +83,7 @@ const schema = {
             Asesoramiento sobre CPAP, mascarillas, recambios y dispositivos
             respiratorios.
           </p>
-          <a class="button" href="/medicaer/">
+          <a class="button" href={siteHref("/medicaer/")}>
             Conocer MedicAer <span aria-hidden="true">↗</span>
           </a>
         </article>
@@ -116,7 +117,7 @@ const schema = {
           tolerancia al esfuerzo.
         </p>
         <p>Ajustamos el tipo de ejercicio, la intensidad y la progresión según la valoración de cada persona.</p>
-        <a class="breadcrumb" href={clinicalLinks[6][1]}>
+        <a class="breadcrumb" href={siteHref(clinicalLinks[6][1])}>
           Conocer el programa de ejercicio ↗
         </a>
       </div>
@@ -128,7 +129,7 @@ const schema = {
           de 20 años de experiencia, tutora de prácticas clínicas en la Universidad
           Europea de Canarias y beneficiaria de la Beca SEPAR Solidaria 2014.
         </p>
-        <a class="breadcrumb" href="/isabel-zaldua/">
+        <a class="breadcrumb" href={siteHref("/isabel-zaldua/")}>
           Conocer su trayectoria ↗
         </a>
       </div>
@@ -143,7 +144,7 @@ const schema = {
           ejercicio adaptado en Santa Cruz de Tenerife.
         </p>
         <p>Primero valoramos. Después decidimos qué necesitamos.</p>
-        <a class="breadcrumb" href="/la-clinica/">
+        <a class="breadcrumb" href={siteHref("/la-clinica/")}>
           Conocer la clínica ↗
         </a>
       </div>
@@ -153,7 +154,7 @@ const schema = {
           Una herramienta complementaria que puede incorporarse al plan
           individual tras la valoración.
         </p>
-        <a class="breadcrumb" href="/fotobiomodulacion/">
+        <a class="breadcrumb" href={siteHref("/fotobiomodulacion/")}>
           Consultar en qué casos se utiliza ↗
         </a>
       </div>
@@ -169,14 +170,14 @@ const schema = {
           compatibilidad y adaptación.
         </p>
         <div class="actions">
-          <a class="button" href="/medicaer/">
+          <a class="button" href={siteHref("/medicaer/")}>
             Conocer MedicAer
           </a>
-          <a class="button secondary" href={advice}>
+          <a class="button secondary" href={siteHref(advice)}>
             Necesito asesoramiento
           </a>
         </div>
-        <a class="breadcrumb" href={availability}>
+        <a class="breadcrumb" href={siteHref(availability)}>
           Consultar disponibilidad ↗
         </a>
       </div>
@@ -187,7 +188,7 @@ const schema = {
             <article>
               <ProductImage src={product.images[0]} alt={product.name} />
               <h3>
-                <a href={product.url}>{product.name}</a>
+                <a href={siteHref(product.url)}>{product.name}</a>
               </h3>
             </article>
           ))}
@@ -195,8 +196,8 @@ const schema = {
       )}
       <div>
         <h3>Catálogo MedicAer</h3>
-        <a class="button secondary" href={catalogRoot}>Ver catálogo MedicAer</a>
-        <a class="breadcrumb" href={information}>Solicitar información ↗</a>
+        <a class="button secondary" href={siteHref(catalogRoot)}>Ver catálogo MedicAer</a>
+        <a class="breadcrumb" href={siteHref(information)}>Solicitar información ↗</a>
       </div>
     </div>
   </section>
@@ -245,7 +246,7 @@ const schema = {
         </p>
         <p><strong>Respirar bien lo cambia todo. Respira Conmigo.</strong></p>
         <div class="actions">
-          <a class="button" href={appointment}>
+          <a class="button" href={siteHref(appointment)}>
             Pedir cita
           </a>
           <a class="button secondary" href={map}>

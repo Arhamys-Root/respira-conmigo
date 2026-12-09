@@ -1,4 +1,5 @@
 ---
+import { siteHref } from "../data/site-paths";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import LinkList from "../components/LinkList.astro";
 import PageHead from "../components/PageHead.astro";
@@ -105,10 +106,10 @@ const schema =
       ))}
       {!legal && page.group !== "resources" && (
         <p class="actions">
-          <a class="button" href={consultationUrl}>
+          <a class="button" href={siteHref(consultationUrl)}>
             {consultationLabels[page.slug] ?? (area ? "Solicitar asesoramiento" : "Pedir cita")}
           </a>
-          {page.slug === "medicaer" && <a class="button secondary" href={catalogRoot}>Ver catálogo</a>}
+          {page.slug === "medicaer" && <a class="button secondary" href={siteHref(catalogRoot)}>Ver catálogo</a>}
         </p>
       )}
     </article>

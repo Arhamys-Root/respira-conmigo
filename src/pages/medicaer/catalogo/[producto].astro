@@ -1,4 +1,5 @@
 ---
+import { siteHref } from "../../../data/site-paths";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import PageHead from "../../../components/PageHead.astro";
 import ProductImage from "../../../components/ProductImage.astro";
@@ -137,10 +138,10 @@ const consult = (reason: string) =>
         tu equipo.
       </p>
       <div class="actions">
-        <a class="button" href={consult("disponibilidad")}>
+        <a class="button" href={siteHref(consult("disponibilidad"))}>
           Consultar disponibilidad
         </a>
-        <a class="button secondary" href={consult("asesoramiento")}>
+        <a class="button secondary" href={siteHref(consult("asesoramiento"))}>
           Necesito asesoramiento
         </a>
       </div>

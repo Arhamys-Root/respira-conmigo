@@ -1,4 +1,5 @@
 ---
+import { siteHref } from "../data/site-paths";
 interface Props {
   title: string;
   lead?: string;
@@ -10,7 +11,7 @@ const { title, lead, parent } = Astro.props;
 <header class="page-head">
   <div class="wrap">
     {parent && (
-      <a class="breadcrumb" href={parent[1]}>
+      <a class="breadcrumb" href={siteHref(parent[1])}>
         ← {parent[0]}
       </a>
     )}

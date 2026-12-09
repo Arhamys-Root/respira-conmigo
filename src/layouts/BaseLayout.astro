@@ -1,4 +1,5 @@
 ---
+import { siteHref, withoutSiteBase } from "../data/site-paths";
 import "../styles/global.css";
 import { Mail, Phone } from "@lucide/astro";
 import { appointment, clinic, navigation, origin } from "../data/site-config";
@@ -21,12 +22,13 @@ const {
   siteName = "Respira Conmigo",
   type = "website",
 } = Astro.props;
-const path = Astro.url.pathname;
+const path = withoutSiteBase(Astro.url.pathname);
 const canonical = new URL(path, origin).href;
 const brandedTitle = title + " | " + siteName;
 const pageTitle = brandedTitle.length <= 60 ? brandedTitle : title;
 const socialImage = new URL(image, origin).href;
 const staging = process.env.STAGING_NOINDEX === "1";
+const demo = process.env.GITHUB_PAGES_DEMO === "1";
 const whatsapp = "https://wa.me/" + clinic.tel.replace(/\D/g, "");
 ---
 
@@ -39,7 +41,7 @@ const whatsapp = "https://wa.me/" + clinic.tel.replace(/\D/g, "");
     <meta name="description" content={description} />
     {(noindex || staging) && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.ico" sizes="64x64" />
+    <link rel="icon" href={siteHref("/favicon.ico")} sizes="64x64" />
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={siteName} />
     <meta property="og:locale" content="es_ES" />
@@ -103,9 +105,9 @@ const whatsapp = "https://wa.me/" + clinic.tel.replace(/\D/g, "");
     </div>
     <header class="site-header">
       <div class="wrap header-inner">
-        <a class="brand" href="/">
+        <a class="brand" href={siteHref("/")}>
           <img
-            src={brand}
+            src={siteHref(brand)}
             alt="Respira Conmigo · Inicio"
             width="360"
             height="177"
@@ -113,36 +115,37 @@ const whatsapp = "https://wa.me/" + clinic.tel.replace(/\D/g, "");
         </a>
         <nav class="desktop-nav" aria-label="Principal">
           {navigation.map(([label, url]) => (
-            <a href={url} aria-current={path === url ? "page" : undefined}>
+            <a href={siteHref(url)} aria-current={path === url ? "page" : undefined}>
               {label}
             </a>
           ))}
         </nav>
-        <a class="button header-cta" href={appointment}>
+        <a class="button header-cta" href={siteHref(appointment)}>
           Pedir cita <span aria-hidden="true">↗</span>
         </a>
         <details class="mobile-nav">
           <summary>Menú</summary>
           <nav aria-label="Principal">
             {navigation.map(([label, url]) => (
-              <a href={url} aria-current={path === url ? "page" : undefined}>
+              <a href={siteHref(url)} aria-current={path === url ? "page" : undefined}>
                 {label}
               </a>
             ))}
-            <a href={appointment}>Pedir cita</a>
+            <a href={siteHref(appointment)}>Pedir cita</a>
           </nav>
         </details>
       </div>
     </header>
     <main id="contenido" tabindex="-1">
+      {demo && <p class="wrap">Vista previa del proyecto web.</p>}
       <slot />
     </main>
     <footer class="site-footer">
       <div class="wrap footer-grid">
         <div>
-          <a class="brand" href="/">
+          <a class="brand" href={siteHref("/")}>
             <img
-              src={brand}
+              src={siteHref(brand)}
               alt="Respira Conmigo · Inicio"
               width="360"
               height="177"
@@ -155,16 +158,16 @@ const whatsapp = "https://wa.me/" + clinic.tel.replace(/\D/g, "");
         </div>
         <div>
           <h2>Atención respiratoria</h2>
-          <a href="/fisioterapia-respiratoria-tenerife/">Respira Conmigo</a>
-          <a href="/medicaer/">MedicAer Canarias</a>
-          <a href="/preguntas-frecuentes/">Preguntas frecuentes</a>
+          <a href={siteHref("/fisioterapia-respiratoria-tenerife/")}>Respira Conmigo</a>
+          <a href={siteHref("/medicaer/")}>MedicAer Canarias</a>
+          <a href={siteHref("/preguntas-frecuentes/")}>Preguntas frecuentes</a>
         </div>
         <div>
           <h2>Información</h2>
-          <a href="/contacto/">Contacto</a>
-          <a href="/aviso-legal/">Aviso legal</a>
-          <a href="/politica-de-privacidad/">Privacidad</a>
-          <a href="/politica-de-cookies/">Cookies</a>
+          <a href={siteHref("/contacto/")}>Contacto</a>
+          <a href={siteHref("/aviso-legal/")}>Aviso legal</a>
+          <a href={siteHref("/politica-de-privacidad/")}>Privacidad</a>
+          <a href={siteHref("/politica-de-cookies/")}>Cookies</a>
         </div>
       </div>
     </footer>

@@ -1,4 +1,5 @@
 ---
+import { siteHref } from "../../../data/site-paths";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import PageHead from "../../../components/PageHead.astro";
 import ProductImage from "../../../components/ProductImage.astro";
@@ -16,7 +17,7 @@ import { advice } from "../../../data/site-config";
     parent={["MedicAer", "/medicaer/"]}
   />
   <section class="section wrap" aria-label="Productos">
-    <p><a class="breadcrumb" href="/medicaer/alquiler-autocpap/">Consultar alquiler AutoCPAP ↗</a></p>
+    <p><a class="breadcrumb" href={siteHref("/medicaer/alquiler-autocpap/")}>Consultar alquiler AutoCPAP ↗</a></p>
     <div class="filters" id="filtros" hidden>
       <label>
         Buscar por nombre o referencia
@@ -56,7 +57,7 @@ import { advice } from "../../../data/site-config";
           <div class="product-copy">
             <p class="kicker">{categories[product.category]}</p>
             <h2>
-              <a href={product.url}>{product.name}</a>
+              <a href={siteHref(product.url)}>{product.name}</a>
             </h2>
             <p class="product-price">{product.priceLabel}</p>
           </div>
@@ -64,7 +65,7 @@ import { advice } from "../../../data/site-config";
       ))}
     </div>
     <p class="catalog-advice">
-      <a class="button secondary" href={advice}>
+      <a class="button secondary" href={siteHref(advice)}>
         Necesito asesoramiento
       </a>
     </p>

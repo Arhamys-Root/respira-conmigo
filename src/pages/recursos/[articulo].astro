@@ -1,4 +1,5 @@
 ---
+import { siteHref } from "../../data/site-paths";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHead from "../../components/PageHead.astro";
 import { resources } from "../../data/resource-articles";
@@ -48,7 +49,7 @@ const schema = {
         </section>
       ))}
     </div>
-    <a class="breadcrumb" href={article.href}>
+    <a class="breadcrumb" href={siteHref(article.href)}>
       Conocer el servicio · {article.label} ↗
     </a>
   </article>

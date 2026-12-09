@@ -1,4 +1,5 @@
 ---
+import { siteHref } from "../data/site-paths";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHead from "../components/PageHead.astro";
 ---
@@ -10,10 +11,10 @@ import PageHead from "../components/PageHead.astro";
 >
   <PageHead title="Página no encontrada" />
   <div class="section wrap actions">
-    <a class="button" href="/">
+    <a class="button" href={siteHref("/")}>
       Volver al inicio
     </a>
-    <a class="button secondary" href="/contacto/">
+    <a class="button secondary" href={siteHref("/contacto/")}>
       Contactar
     </a>
   </div>
