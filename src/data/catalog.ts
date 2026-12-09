@@ -23,6 +23,7 @@ const required = [
   "Publicado",
   "Visibilidad en el catálogo",
   "Categorías",
+  "Precio normal",
 ];
 const invalidRows = parsed.errors.filter(
   (error) => error.code !== "TooFewFields",
@@ -126,17 +127,27 @@ const variations = rows.filter(
   (row) => row.Tipo === "variation" && isPublished(row),
 );
 
-function priceLabel(price: string, variants: { price: string }[]) {
-  const amounts = [
-    ...new Set(variants.map((variant) => variant.price).filter(Boolean)),
-  ];
-  if (amounts.length === 0) return price ? price + " €" : "Consultar precio";
-  if (amounts.length === 1) return amounts[0] + " €";
-  const numeric = (value: string) => Number(value.replace(",", "."));
-  if (amounts.some((value) => !Number.isFinite(numeric(value))))
-    return "Ver precios por variante";
-  amounts.sort((first, second) => numeric(first) - numeric(second));
-  return amounts[0] + "–" + amounts.at(-1) + " €";
+const euros = new Intl.NumberFormat("es-ES", {
+  style: "currency",
+  currency: "EUR",
+});
+
+function regularPrice(row: Row) {
+  const raw = row["Precio normal"]?.trim();
+  if (!raw || !/^\d+(?:[.,]\d{1,2})?$/.test(raw)) return;
+  const [whole, fraction = ""] = raw.split(/[.,]/);
+  const cents = Number(whole) * 100 + Number(fraction.padEnd(2, "0"));
+  return Number.isSafeInteger(cents) && cents > 0 ? cents : undefined;
+}
+
+function priceLabel(price: number | undefined, variants: { price?: number }[]) {
+  if (!variants.length) return price === undefined ? "Consultar precio" : euros.format(price / 100);
+  const amounts = variants.flatMap(({ price }) => price === undefined ? [] : [price]);
+  if (!amounts.length) return "Consultar precio";
+  if (amounts.length !== variants.length) return "Ver precios por variante";
+  const min = Math.min(...amounts);
+  const max = Math.max(...amounts);
+  return min === max ? euros.format(min / 100) : euros.formatRange(min / 100, max / 100);
 }
 
 export const products = rows
@@ -165,12 +176,16 @@ export const products = rows
           item.Superior === "id:" + row.ID ||
           (row.SKU && item.Superior === row.SKU),
       )
-      .map((item) => ({
-        name: plain(item.Nombre),
-        sku: item.SKU,
-        attributes: attributes(item, false),
-        price: item["Precio normal"]?.trim() ?? "",
-      }));
+      .map((item) => {
+        const price = regularPrice(item);
+        return {
+          name: plain(item.Nombre),
+          sku: item.SKU,
+          attributes: attributes(item, false),
+          price,
+          priceLabel: priceLabel(price, []),
+        };
+      });
     return {
       id: row.ID,
       name,
@@ -184,7 +199,7 @@ export const products = rows
       images: images(row["Imágenes"]),
       attributes: attributes(row, true),
       variants,
-      priceLabel: priceLabel(row["Precio normal"]?.trim() ?? "", variants),
+      priceLabel: priceLabel(regularPrice(row), variants),
     };
   })
   .sort((first, second) => first.name.localeCompare(second.name, "es"));

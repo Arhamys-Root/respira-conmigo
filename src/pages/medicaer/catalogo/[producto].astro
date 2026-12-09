@@ -135,7 +135,7 @@ const consult = (reason: string) =>
                   .join(" · ") || variant.name}
                 {variant.sku && " · Referencia " + variant.sku}
                 {" · "}
-                {variant.price ? variant.price + " €" : "Consultar precio"}
+                {variant.priceLabel}
               </li>
             ))}
           </ul>
