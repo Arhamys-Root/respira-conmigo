@@ -1,10 +1,13 @@
 :root {
+  color-scheme: light;
   --paper: #f4f9fc;
   --panel: #dceef8;
   --rule: #8ecae6;
   --action: #219ebc;
   --coral: #ffb4a2;
   --ink: #264653;
+  --card: #fff;
+  --brand-backdrop: transparent;
   --action-fill: color-mix(in srgb, var(--action) 55%, var(--paper));
   --action-ink: color-mix(in srgb, var(--action) 40%, var(--ink));
   --soft-rule: color-mix(in srgb, var(--rule) 50%, var(--paper));
@@ -17,6 +20,20 @@
     sans-serif;
   color: var(--ink);
   background: var(--paper);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #101f28;
+  --panel: #182f3d;
+  --rule: #365d74;
+  --action: #79cee3;
+  --coral: #925649;
+  --ink: #e8f4fa;
+  --card: #152935;
+  --brand-backdrop: #f4f9fc;
+  --action-fill: color-mix(in srgb, var(--action) 23%, var(--paper));
+  --shadow: 0 4px 14px rgb(0 0 0 / 24%);
+  --shadow-hover: 0 8px 20px rgb(0 0 0 / 32%);
 }
 *,
 *::before,
@@ -132,6 +149,33 @@ img {
   align-items: center;
   column-gap: 0.9rem;
   min-height: 44px;
+  position: relative;
+}
+.topline .wrap:has(.theme-toggle:not([hidden])) {
+  padding-inline-end: 3.25rem;
+}
+.theme-toggle {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 0.4rem;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.theme-toggle:hover {
+  background: var(--paper);
+  color: var(--action-ink);
+}
+.theme-toggle[aria-pressed="true"] .theme-moon,
+.theme-toggle[aria-pressed="false"] .theme-sun {
+  display: none;
 }
 .topline a {
   display: inline-flex;
@@ -184,6 +228,8 @@ img {
   height: 58px;
   object-fit: contain;
   object-position: left center;
+  background: var(--brand-backdrop);
+  border-radius: 0.4rem;
 }
 .desktop-nav {
   display: none;
@@ -596,7 +642,7 @@ input[type="checkbox"] {
 .product-card {
   min-width: 0;
   border: 1px solid var(--soft-rule);
-  background: #fff;
+  background: var(--card);
   display: flex;
   flex-direction: column;
 }
@@ -645,7 +691,7 @@ input[type="checkbox"] {
   margin: 0;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  background: #fff;
+  background: var(--card);
 }
 .product-image img,
 .product-image figcaption {
@@ -658,6 +704,7 @@ input[type="checkbox"] {
   height: 100%;
   padding: 0.8rem;
   object-fit: contain;
+  background: #fff;
 }
 .product-image figcaption {
   display: grid;
@@ -784,7 +831,7 @@ dd {
 }
 .featured article {
   min-width: 0;
-  background: #fff;
+  background: var(--card);
   border: 1px solid var(--soft-rule);
 }
 .entry,

@@ -1,7 +1,7 @@
 ---
 import { siteHref, withoutSiteBase } from "../data/site-paths";
 import "../styles/global.css";
-import { Mail, Menu, Phone, X } from "@lucide/astro";
+import { Mail, Menu, Moon, Phone, Sun, X } from "@lucide/astro";
 import { appointment, clinic, navigation, origin } from "../data/site-config";
 interface Props {
   title: string;
@@ -39,6 +39,43 @@ const whatsapp = "https://wa.me/" + clinic.tel.replace(/\D/g, "");
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      (() => {
+        const preference = window.matchMedia("(prefers-color-scheme: dark)");
+        const root = document.documentElement;
+        const key = "respira-theme";
+        let theme;
+        try {
+          theme = localStorage.getItem(key);
+        } catch {
+          // The system preference works even when storage is disabled.
+        }
+
+        const apply = () => {
+          const dark = theme === "dark" || (theme !== "light" && preference.matches);
+          root.dataset.theme = dark ? "dark" : "light";
+          document.getElementById("theme-toggle")?.setAttribute("aria-pressed", String(dark));
+        };
+        apply();
+        preference.addEventListener("change", apply);
+
+        document.addEventListener("DOMContentLoaded", () => {
+          const button = document.getElementById("theme-toggle");
+          if (!button) return;
+          apply();
+          button.hidden = false;
+          button.addEventListener("click", () => {
+            theme = root.dataset.theme === "dark" ? "light" : "dark";
+            apply();
+            try {
+              localStorage.setItem(key, theme);
+            } catch {
+              // The current page still uses the selected theme.
+            }
+          });
+        });
+      })();
+    </script>
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     {(noindex || staging) && <meta name="robots" content="noindex" />}
@@ -112,6 +149,10 @@ const whatsapp = "https://wa.me/" + clinic.tel.replace(/\D/g, "");
               </svg>
             </a>
           </div>
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Modo oscuro" aria-pressed="false" hidden>
+            <Moon class="theme-moon" size={20} aria-hidden="true" />
+            <Sun class="theme-sun" size={20} aria-hidden="true" />
+          </button>
         </div>
       </div>
       <div class="wrap header-inner">
