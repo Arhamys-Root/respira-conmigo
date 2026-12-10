@@ -96,7 +96,8 @@ Las equivalencias en píxeles toman 16 px como valor inicial de referencia. Los 
 | `public/brand/respira-conmigo.webp` | Logo WebP que usa la cabecera y candidato grande de su `srcset`. |
 | `public/brand/respira-conmigo-180.webp` | Candidato pequeño de 180 px para el logo adaptable. |
 | `public/brand/respira-conmigo-social.png` | Imagen social de 1200 × 630 usada como valor predeterminado en los metadatos. |
-| `public/favicon.ico` | Icono que el layout enlaza en la cabecera HTML. |
+| `public/favicon.png` | Icono de 32 × 32 px que el layout enlaza en la cabecera HTML. Usa el símbolo del logotipo. |
+| `public/favicon.ico` | Versión de compatibilidad con tamaños de 16, 32 y 64 px. |
 | `public/catalogo-imagenes/*.webp` | 88 fotos locales del catálogo con nombres derivados de la URL de origen. El manifiesto `catalog-images.json` identifica la procedencia de cada archivo. Astro copia estos originales y genera aparte las variantes de ancho. |
 | `public/_redirects` | Reglas 301 de rutas históricas de Respira Conmigo con equivalencia en la web nueva. Se copian a `dist/_redirects`. La vista previa las interpreta y el alojamiento debe soportar ese formato o aplicar reglas equivalentes. |
 | `docs/seo/legacy-url-inventory.json` | Inventario histórico de ambos dominios. Cada registro recoge URL, ruta, destino propuesto y estado de revisión. Sirve para seguir pendientes y preparar la migración. |
