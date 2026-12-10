@@ -34,8 +34,12 @@ const demo = process.env.GITHUB_PAGES_DEMO === "1";
       <section id="consulta">
         <h2>Consultar con MedicAer</h2>
         <div class="actions">
-          <a class="button" href={siteHref(availability)}>Consultar disponibilidad</a>
-          <a class="button secondary" href={siteHref(advice)}>Solicitar asesoramiento</a>
+          <a class="button" href={siteHref(availability)}>
+            Consultar disponibilidad
+          </a>
+          <a class="button secondary" href={siteHref(advice)}>
+            Solicitar asesoramiento
+          </a>
         </div>
         <p>
           <a href={"mailto:" + clinic.medicAerEmail}>{clinic.medicAerEmail}</a>
@@ -44,7 +48,10 @@ const demo = process.env.GITHUB_PAGES_DEMO === "1";
       <section>
         <h2>Cómo llegar</h2>
         <p>{clinic.address}</p>
-        <p>Consulta el horario de atención en el <a href={"tel:" + clinic.tel}>{clinic.phone}</a>.</p>
+        <p>
+          Consulta el horario de atención en el{" "}
+          <a href={"tel:" + clinic.tel}>{clinic.phone}</a>.
+        </p>
         <a class="breadcrumb" href={map}>
           Abrir mapa y ver indicaciones ↗
         </a>
@@ -53,86 +60,112 @@ const demo = process.env.GITHUB_PAGES_DEMO === "1";
     <section id="escribenos">
       <h2>Escríbenos</h2>
       {demo ? (
-        <p>El envío de mensajes se habilitará en la web definitiva. Esta página sirve para revisar el diseño y las opciones de contacto.</p>
+        <p>
+          El envío de mensajes se habilitará en la web definitiva. Esta página
+          sirve para revisar el diseño y las opciones de contacto.
+        </p>
       ) : (
-      <>
-      <p id="aviso-mensaje">Cuéntanos cómo podemos ayudarte. Evita incluir datos clínicos.</p>
-      {
-        [clinicForm, medicAerForm].map((name) => (
-          <form name={name} method="POST" data-netlify="true" netlify-honeypot="web" hidden>
-            <input name="web" />
-            <input name="nombre" />
-            <input name="email" type="email" />
-            <input name="motivo" />
-            <input name="producto" />
-            <textarea name="mensaje"></textarea>
-            <input name="privacidad" />
+        <>
+          <p id="aviso-mensaje">
+            Cuéntanos cómo podemos ayudarte. Evita incluir datos clínicos.
+          </p>
+          {[clinicForm, medicAerForm].map((name) => (
+            <form
+              name={name}
+              method="POST"
+              data-netlify="true"
+              netlify-honeypot="web"
+              hidden
+            >
+              <input name="web" />
+              <input name="nombre" />
+              <input name="email" type="email" />
+              <input name="motivo" />
+              <input name="producto" />
+              <textarea name="mensaje"></textarea>
+              <input name="privacidad" />
+            </form>
+          ))}
+          <form
+            class="contact-form"
+            id="contacto"
+            method="POST"
+            action={siteHref("/contacto/")}
+            data-clinic-form={clinicForm}
+            data-medicaer-form={medicAerForm}
+            hidden
+          >
+            <input type="hidden" name="form-name" value={clinicForm} />
+            <input name="web" autocomplete="off" tabindex="-1" hidden />
+            <label>
+              Nombre
+              <input
+                name="nombre"
+                autocomplete="name"
+                maxlength="100"
+                required
+              />
+            </label>
+            <label>
+              Correo electrónico
+              <input
+                name="email"
+                type="email"
+                autocomplete="email"
+                maxlength="150"
+                required
+              />
+            </label>
+            <label>
+              Área de interés
+              <select name="motivo">
+                <option value="cita">Pedir cita de fisioterapia</option>
+                <option value="disponibilidad">
+                  MedicAer · Consultar disponibilidad
+                </option>
+                <option value="asesoramiento">
+                  MedicAer · Solicitar asesoramiento
+                </option>
+                <option value="informacion">
+                  MedicAer · Solicitar información
+                </option>
+              </select>
+            </label>
+            <p id="referencia-consulta" hidden></p>
+            <label>
+              Mensaje
+              <textarea
+                name="mensaje"
+                rows="5"
+                maxlength="2000"
+                aria-describedby="aviso-mensaje"
+                required
+              ></textarea>
+            </label>
+            <div class="check">
+              <input
+                aria-label="He leído la política de privacidad"
+                type="checkbox"
+                id="privacidad"
+                name="privacidad"
+                value="aceptada"
+                required
+              />
+              <span>
+                <label for="privacidad">
+                  He leído la política de privacidad.
+                </label>
+                <a href={siteHref("/politica-de-privacidad/")}>
+                  Leer la política de privacidad
+                </a>
+              </span>
+            </div>
+            <button class="button" type="submit">
+              Enviar mensaje
+            </button>
+            <p id="estado-contacto" role="status"></p>
           </form>
-        ))
-      }
-      <form
-        class="contact-form"
-        id="contacto"
-        method="POST"
-        action={siteHref("/contacto/")}
-        data-clinic-form={clinicForm}
-        data-medicaer-form={medicAerForm}
-        hidden
-      >
-        <input type="hidden" name="form-name" value={clinicForm} />
-        <input name="web" autocomplete="off" tabindex="-1" hidden />
-        <label>
-          Nombre
-          <input name="nombre" autocomplete="name" maxlength="100" required />
-        </label>
-        <label>
-          Correo electrónico
-          <input
-            name="email"
-            type="email"
-            autocomplete="email"
-            maxlength="150"
-            required
-          />
-        </label>
-        <label>
-          Área de interés
-          <select name="motivo">
-            <option value="cita">Pedir cita de fisioterapia</option>
-            <option value="disponibilidad">
-              MedicAer · Consultar disponibilidad
-            </option>
-            <option value="asesoramiento">
-              MedicAer · Solicitar asesoramiento
-            </option>
-            <option value="informacion">MedicAer · Solicitar información</option>
-          </select>
-        </label>
-        <p id="referencia-consulta" hidden></p>
-        <label>
-          Mensaje
-          <textarea name="mensaje" rows="5" maxlength="2000" aria-describedby="aviso-mensaje" required></textarea>
-        </label>
-        <div class="check">
-          <input
-            aria-label="He leído la política de privacidad"
-            type="checkbox"
-            id="privacidad"
-            name="privacidad"
-            value="aceptada"
-            required
-          />
-          <span>
-            <label for="privacidad">He leído la política de privacidad.</label>
-            <a href={siteHref("/politica-de-privacidad/")}>
-              Leer la política de privacidad
-            </a>
-          </span>
-        </div>
-        <button class="button" type="submit">Enviar mensaje</button>
-        <p id="estado-contacto" role="status"></p>
-      </form>
-      </>
+        </>
       )}
     </section>
   </div>
@@ -144,13 +177,22 @@ const demo = process.env.GITHUB_PAGES_DEMO === "1";
   const status = document.querySelector("#estado-contacto");
   const button = form?.querySelector<HTMLButtonElement>("[type=submit]");
   const message = form?.querySelector<HTMLTextAreaElement>("[name=mensaje]");
-  if (form && area && reference instanceof HTMLElement && status && button && message) {
+  if (
+    form &&
+    area &&
+    reference instanceof HTMLElement &&
+    status &&
+    button &&
+    message
+  ) {
     const params = new URLSearchParams(location.search);
     const reason = params.get("motivo");
     const product = (params.get("producto") ?? "")
       .replace(/[\r\n]/g, " ")
       .slice(0, 180);
-    const initialArea = Array.from(area.options).find((option) => option.value === reason)?.value ?? "cita";
+    const initialArea =
+      Array.from(area.options).find((option) => option.value === reason)
+        ?.value ?? "cita";
     area.value = initialArea;
     const updateReference = () => {
       reference.hidden = !product || area.value === "cita";
@@ -169,7 +211,9 @@ const demo = process.env.GITHUB_PAGES_DEMO === "1";
       }
       const fields = new FormData(form);
       const isClinic = area.value === "cita";
-      const formName = isClinic ? form.dataset.clinicForm : form.dataset.medicaerForm;
+      const formName = isClinic
+        ? form.dataset.clinicForm
+        : form.dataset.medicaerForm;
       if (!formName) return;
       fields.set("form-name", formName);
       fields.set("motivo", area.selectedOptions[0].text);
@@ -190,9 +234,11 @@ const demo = process.env.GITHUB_PAGES_DEMO === "1";
         form.reset();
         area.value = initialArea;
         updateReference();
-        status.textContent = "Mensaje enviado. Te responderemos por correo electrónico.";
+        status.textContent =
+          "Mensaje enviado. Te responderemos por correo electrónico.";
       } catch {
-        status.textContent = "No se pudo enviar el mensaje. Puedes reintentarlo o llamarnos al teléfono de esta página.";
+        status.textContent =
+          "No se pudo enviar el mensaje. Puedes reintentarlo o llamarnos al teléfono de esta página.";
       } finally {
         button.disabled = false;
       }
