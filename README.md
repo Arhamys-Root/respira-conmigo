@@ -44,7 +44,7 @@ El catálogo y las fichas muestran en euros los importes de `Precio normal` del 
 
 ## Publicación y migración
 
-La [demo de revisión](https://arhamys-root.github.io/respira-conmigo/) se genera en GitHub Pages al actualizar `main`. El flujo de GitHub Actions aplica el prefijo del repositorio, añade `noindex` y desactiva el envío del formulario en esa compilación.
+La [demo de revisión](https://arhamys-root.github.io/respira-conmigo/) se genera en GitHub Pages al actualizar `main`. El flujo de GitHub Actions aplica el prefijo del repositorio y añade `noindex`. El formulario de la demo abre un borrador en la aplicación de correo del visitante.
 
 1. Compila y sirve `dist/` en alojamiento estático con URLs de directorio. Habilita HTTPS, compresión Brotli o gzip para texto, caché para recursos con huella y una página 404 con código HTTP 404 real.
 2. Para revisión, protege el entorno de pruebas con acceso privado, con la cabecera `X-Robots-Tag: noindex` o compilando con la variable `STAGING_NOINDEX=1`. En PowerShell ejecuta `$env:STAGING_NOINDEX='1'; npm.cmd run build` y luego `Remove-Item Env:STAGING_NOINDEX` para limpiar la variable. Compila de nuevo para producción y verifica que `origin` en `src/data/site-config.ts` coincida con el dominio definitivo.

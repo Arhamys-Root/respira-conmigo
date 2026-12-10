@@ -60,12 +60,14 @@ for (const line of redirects) {
 }
 
 const contact = pages.get("/contacto/");
+assert.ok(contact?.includes('name="mensaje"'), "Falta el formulario de contacto.");
 if (demo) {
-  assert.ok(contact && !contact.includes('name="mensaje"'), "La demo no debe recoger mensajes.");
+  assert.ok(contact.includes('data-clinic-email=') && contact.includes('data-medicaer-email='));
+  assert.ok(contact.includes("Abrir borrador de correo"));
+  assert.ok(!contact.includes('data-netlify="true"'));
 } else {
   for (const formName of ["contacto-clinica", "contacto-medicaer"]) {
     assert.ok(contact?.includes(`<form name="${formName}" method="POST" data-netlify="true"`), formName);
   }
-  assert.ok(contact?.includes('name="mensaje"'));
 }
 console.log(`${pages.size} páginas, ${references} referencias locales y ${redirects.length} redirecciones comprobadas.`);

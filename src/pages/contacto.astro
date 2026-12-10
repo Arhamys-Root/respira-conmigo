@@ -59,114 +59,108 @@ const demo = process.env.GITHUB_PAGES_DEMO === "1";
     </div>
     <section id="escribenos">
       <h2>Escríbenos</h2>
-      {demo ? (
-        <p>
-          El envío de mensajes se habilitará en la web definitiva. Esta página
-          sirve para revisar el diseño y las opciones de contacto.
-        </p>
-      ) : (
-        <>
-          <p id="aviso-mensaje">
-            Cuéntanos cómo podemos ayudarte. Evita incluir datos clínicos.
-          </p>
-          {[clinicForm, medicAerForm].map((name) => (
-            <form
-              name={name}
-              method="POST"
-              data-netlify="true"
-              netlify-honeypot="web"
-              hidden
-            >
-              <input name="web" />
-              <input name="nombre" />
-              <input name="email" type="email" />
-              <input name="motivo" />
-              <input name="producto" />
-              <textarea name="mensaje"></textarea>
-              <input name="privacidad" />
-            </form>
-          ))}
-          <form
-            class="contact-form"
-            id="contacto"
-            method="POST"
-            action={siteHref("/contacto/")}
-            data-clinic-form={clinicForm}
-            data-medicaer-form={medicAerForm}
-            hidden
-          >
-            <input type="hidden" name="form-name" value={clinicForm} />
-            <input name="web" autocomplete="off" tabindex="-1" hidden />
-            <label>
-              Nombre
-              <input
-                name="nombre"
-                autocomplete="name"
-                maxlength="100"
-                required
-              />
+      <p id="aviso-mensaje">
+        {demo && "Al continuar se abrirá un borrador en tu aplicación de correo para que puedas enviarlo. "}
+        Evita incluir datos clínicos.
+      </p>
+      {!demo && [clinicForm, medicAerForm].map((name) => (
+        <form
+          name={name}
+          method="POST"
+          data-netlify="true"
+          netlify-honeypot="web"
+          hidden
+        >
+          <input name="web" />
+          <input name="nombre" />
+          <input name="email" type="email" />
+          <input name="motivo" />
+          <input name="producto" />
+          <textarea name="mensaje"></textarea>
+          <input name="privacidad" />
+        </form>
+      ))}
+      <form
+        class="contact-form"
+        id="contacto"
+        method="POST"
+        action={siteHref("/contacto/")}
+        data-clinic-form={clinicForm}
+        data-medicaer-form={medicAerForm}
+        data-clinic-email={demo ? clinic.email : undefined}
+        data-medicaer-email={demo ? clinic.medicAerEmail : undefined}
+        hidden
+      >
+        <input type="hidden" name="form-name" value={clinicForm} />
+        <input name="web" autocomplete="off" tabindex="-1" hidden />
+        <label>
+          Nombre
+          <input
+            name="nombre"
+            autocomplete="name"
+            maxlength="100"
+            required
+          />
+        </label>
+        <label>
+          Correo electrónico
+          <input
+            name="email"
+            type="email"
+            autocomplete="email"
+            maxlength="150"
+            required
+          />
+        </label>
+        <label>
+          Área de interés
+          <select name="motivo">
+            <option value="cita">Pedir cita de fisioterapia</option>
+            <option value="disponibilidad">
+              MedicAer · Consultar disponibilidad
+            </option>
+            <option value="asesoramiento">
+              MedicAer · Solicitar asesoramiento
+            </option>
+            <option value="informacion">
+              MedicAer · Solicitar información
+            </option>
+          </select>
+        </label>
+        <p id="referencia-consulta" hidden></p>
+        <label>
+          Mensaje
+          <textarea
+            name="mensaje"
+            rows="5"
+            maxlength="2000"
+            aria-describedby="aviso-mensaje"
+            required
+          ></textarea>
+        </label>
+        <div class="check">
+          <input
+            aria-label="He leído la política de privacidad"
+            type="checkbox"
+            id="privacidad"
+            name="privacidad"
+            value="aceptada"
+            required
+          />
+          <span>
+            <label for="privacidad">
+              He leído la política de privacidad.
             </label>
-            <label>
-              Correo electrónico
-              <input
-                name="email"
-                type="email"
-                autocomplete="email"
-                maxlength="150"
-                required
-              />
-            </label>
-            <label>
-              Área de interés
-              <select name="motivo">
-                <option value="cita">Pedir cita de fisioterapia</option>
-                <option value="disponibilidad">
-                  MedicAer · Consultar disponibilidad
-                </option>
-                <option value="asesoramiento">
-                  MedicAer · Solicitar asesoramiento
-                </option>
-                <option value="informacion">
-                  MedicAer · Solicitar información
-                </option>
-              </select>
-            </label>
-            <p id="referencia-consulta" hidden></p>
-            <label>
-              Mensaje
-              <textarea
-                name="mensaje"
-                rows="5"
-                maxlength="2000"
-                aria-describedby="aviso-mensaje"
-                required
-              ></textarea>
-            </label>
-            <div class="check">
-              <input
-                aria-label="He leído la política de privacidad"
-                type="checkbox"
-                id="privacidad"
-                name="privacidad"
-                value="aceptada"
-                required
-              />
-              <span>
-                <label for="privacidad">
-                  He leído la política de privacidad.
-                </label>
-                <a href={siteHref("/politica-de-privacidad/")}>
-                  Leer la política de privacidad
-                </a>
-              </span>
-            </div>
-            <button class="button" type="submit">
-              Enviar mensaje
-            </button>
-            <p id="estado-contacto" role="status"></p>
-          </form>
-        </>
-      )}
+            <a href={siteHref("/politica-de-privacidad/")}>
+              Leer la política de privacidad
+            </a>
+          </span>
+        </div>
+        <button class="button" type="submit">
+          {demo ? "Abrir borrador de correo" : "Enviar mensaje"}
+        </button>
+        <p id="estado-contacto" role="status"></p>
+      </form>
     </section>
   </div>
 </BaseLayout>
@@ -211,12 +205,27 @@ const demo = process.env.GITHUB_PAGES_DEMO === "1";
       }
       const fields = new FormData(form);
       const isClinic = area.value === "cita";
+      const email = isClinic ? form.dataset.clinicEmail : form.dataset.medicaerEmail;
+      const subject = area.selectedOptions[0].text.trim();
+      if (email) {
+        const lines = [
+          `Nombre: ${fields.get("nombre")}`,
+          `Correo: ${fields.get("email")}`,
+          ...(product && !isClinic ? [`Producto: ${product}`] : []),
+          "",
+          message.value.trim().replace(/\r?\n/g, "\r\n"),
+        ];
+        const draft = new URLSearchParams({ subject, body: lines.join("\r\n") });
+        location.href = `mailto:${email}?${draft.toString().replaceAll("+", "%20")}`;
+        status.textContent = "Envía el borrador desde tu aplicación de correo.";
+        return;
+      }
       const formName = isClinic
         ? form.dataset.clinicForm
         : form.dataset.medicaerForm;
       if (!formName) return;
       fields.set("form-name", formName);
-      fields.set("motivo", area.selectedOptions[0].text);
+      fields.set("motivo", subject);
       fields.set("mensaje", message.value.trim());
       if (product && !isClinic) fields.set("producto", product);
       const body = new URLSearchParams();
