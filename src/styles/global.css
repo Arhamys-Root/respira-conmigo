@@ -56,7 +56,9 @@ h3 {
 a {
   color: inherit;
   text-underline-offset: 0.22em;
-  transition: color 0.18s ease, text-decoration-color 0.18s ease;
+  transition:
+    color 0.18s ease,
+    text-decoration-color 0.18s ease;
 }
 a:hover {
   text-decoration-thickness: 0.14em;
@@ -240,7 +242,9 @@ details.faq summary {
   min-height: 44px;
   padding-inline: 0.5rem;
   border-radius: 0.4rem;
-  transition: background-color 0.18s ease, color 0.18s ease;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease;
 }
 nav a {
   text-decoration: none;
@@ -268,7 +272,11 @@ nav a[aria-current] {
   font: inherit;
   font-weight: 700;
   cursor: pointer;
-  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease;
 }
 .button:hover {
   background: var(--rule);
@@ -380,7 +388,9 @@ nav a[aria-current] {
   padding: 0.65rem 0.5rem;
   font-weight: 650;
   text-decoration: none;
-  transition: background-color 0.18s ease, color 0.18s ease;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease;
 }
 .list-links a:hover {
   background: color-mix(in srgb, var(--rule) 35%, var(--paper));
@@ -468,7 +478,9 @@ nav a[aria-current] {
   background: #008744;
   color: #fff;
   box-shadow: var(--shadow);
-  transition: background-color 0.18s ease, box-shadow 0.18s ease;
+  transition:
+    background-color 0.18s ease,
+    box-shadow 0.18s ease;
 }
 .whatsapp-chat:hover {
   background: #006e37;
