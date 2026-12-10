@@ -33,14 +33,14 @@ const demo = process.env.GITHUB_PAGES_DEMO === "1";
       </section>
       <section id="consulta">
         <h2>Consultar con MedicAer</h2>
-        <div class="actions">
+        <p class="actions">
           <a class="button" href={siteHref(availability)}>
             Consultar disponibilidad
           </a>
           <a class="button secondary" href={siteHref(advice)}>
             Solicitar asesoramiento
           </a>
-        </div>
+        </p>
         <p>
           <a href={"mailto:" + clinic.medicAerEmail}>{clinic.medicAerEmail}</a>
         </p>
